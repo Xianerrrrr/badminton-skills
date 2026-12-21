@@ -1,0 +1,4 @@
+interface:
+  display_name: "羽毛球双打复盘平台"
+  short_description: "处理双打录像，逐球给四人讲清原因、打法和动作，维护球局库"
+  default_prompt: "用 $badminton-replay-platform 处理这批双打录像。四个人每球都给出可执行的点评，复核并更新本机球局库。"

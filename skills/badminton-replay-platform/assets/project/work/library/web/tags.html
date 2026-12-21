@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>标签总览 · 双打复盘</title>
+<style>
+:root{color-scheme:light;--bg:#f6f7fa;--line:#e4e6ef;--ink:#1b2030;--dim:#626a7e;--accent:#5444b8;--soft:#eeebff;--top:84px}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,a{font:inherit;color:inherit}
+button,a{touch-action:manipulation;cursor:pointer}
+button{padding:0;background:none;border:0}
+a{text-decoration:none}
+button,a{outline-offset:3px}
+:focus-visible{outline:3px solid #afa4f8}
+svg{display:block;width:18px;height:18px;flex-shrink:0;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.wrap{max-width:1160px;padding:0 30px;margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:6}
+.bar,.brand,.tools,.back,.cap,.badge,.title,.lane,.help,.dialogtop{display:flex;align-items:center}
+.bar{height:66px;justify-content:space-between;gap:20px}
+.brand{gap:11px;white-space:nowrap}
+.logo{width:32px;height:32px;stroke:none}
+.brand b{font-size:16px}
+.brand i{width:1px;height:16px;background:var(--line);margin:0 4px}
+h1{font-size:18px;font-weight:680}
+.draft{font-size:11px;padding:2px 7px;border-radius:6px;color:#6456ac;background:#f3f0ff}
+.tools{gap:22px}
+.back{color:var(--accent);font-weight:530;gap:6px;font-size:13px;white-space:nowrap}
+.back:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:178px minmax(0,1fr);gap:38px;align-items:start;padding-block:24px 60px}
+aside{position:sticky;top:var(--top);max-height:calc(100vh - var(--top));overflow:auto}
+nav{display:flex;flex-direction:column;gap:2px}
+.cap{margin:21px 10px 4px;font-size:13px;color:#434a5d;font-weight:620;gap:8px}
+.cap:first-child{margin-top:6px}
+.cap svg{width:16px;color:#787f93}
+nav a{font-size:14px;border-radius:8px;color:#555d71;padding:7px 12px 7px 34px}
+nav .mini{display:none}nav a:hover{background:#edeff5}
+nav a.current{background:#eae7ff;color:var(--accent);font-weight:620}
+.help{width:100%;gap:7px;color:var(--accent);font-size:13px;padding:16px 0 16px 11px;border-top:1px solid var(--line);margin-top:22px}
+.help:hover{color:#271693}
+.card{background:#fff;box-shadow:0 1px 3px #2c294206;border:1px solid var(--line);border-radius:15px;padding:0 23px;scroll-margin-top:var(--top)}
+.card+.card{margin-top:16px}
+.intro{padding:19px 0 16px}
+.title{justify-content:space-between;gap:12px}
+h2{font-size:19px;font-weight:660;letter-spacing:.01em}
+.badge{font-weight:500;font-size:12px;gap:5px;color:#686d83}
+.badge svg{width:15px;height:15px}
+.intro p,.hint{font-size:13px;color:var(--dim);line-height:1.7}
+.intro p{margin-top:4px}
+.line{display:grid;grid-template-columns:104px 1fr;column-gap:8px;padding:14px 0;border-top:1px solid #eef0f5;align-items:start}
+.line:last-child{padding-bottom:19px}
+h3{padding-top:5px;font-size:14px;font-weight:610;color:#363c4e}
+.terms{display:grid;gap:8px}
+.lane{flex-wrap:wrap;gap:7px}
+.legend{font-size:12px;min-width:44px;font-weight:550}
+.tag{font-size:14px;line-height:20px;padding:6px 12px;border-radius:8px;border:1px solid transparent;transition:background .13s,border-color .13s}
+.neutral .tag{color:#3d455c;background:#f3f5f9}
+.good{color:#167358}
+.good .tag{background:#ebf7f2}
+.risk{color:#9c511f}
+.risk .tag{background:#fff2e7}
+.tag:hover,.tag:focus-visible{color:#493aa7;background:#f1efff;border-color:#b8adee}
+#minihelp{color:var(--accent)}
+#minihelp{display:none}
+.hint{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px 2px;gap:8px}
+footer{margin-top:20px;text-align:center;color:var(--dim);font-size:12px}
+dialog{width:min(440px,calc(100% - 30px));border:0;border-radius:18px;padding:23px 24px 25px;color:var(--ink);box-shadow:0 22px 90px #17183238}
+dialog::backdrop{background:#181d304a}
+.dialogtop{justify-content:space-between;color:var(--dim);font-size:13px;gap:10px;margin-bottom:12px}
+#close{background:#f3f5f9;font-size:21px;width:30px;height:30px;line-height:26px;border-radius:50%}
+#explain p{font-size:15px;line-height:1.85;margin-top:10px;color:#424960}
+#explain h2{font-size:22px}
+#explain small{display:block;font-size:13px;margin-top:17px;padding-top:15px;border-top:1px solid var(--line);color:var(--accent)}
+@media(max-width:920px){
+ .wrap{padding-inline:20px}
+ .layout{grid-template-columns:146px minmax(0,1fr);gap:20px}
+ .card{padding-inline:18px}
+ .line{grid-template-columns:86px 1fr}
+ .tools{gap:12px}
+}
+@media(max-width:730px){
+ :root{--top:133px}
+ .wrap{padding-inline:13px}
+ .bar{height:auto;display:grid;grid-template-columns:1fr auto;gap:11px 3px;padding-block:12px 9px}
+ .brand{gap:7px}
+ .brand b,h1{font-size:15px}
+ .brand i{margin-inline:2px}
+ .logo{width:26px;height:26px}
+ .tools{display:contents}
+ .back{font-size:12px;gap:3px}
+ .back svg{width:15px}
+ header{border:0}
+ .layout{display:block;padding-block:0 34px}
+ aside{margin-inline:-13px;top:var(--bar,47px);z-index:5;background:white;border-bottom:1px solid var(--line);overflow:visible;max-height:none}
+ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 4px;padding:0 12px 8px}
+ nav::-webkit-scrollbar{display:none}
+ .cap,.help,nav .full{display:none}nav .mini{display:inline}
+ nav a{white-space:nowrap;text-align:center;padding:6px 0;font-size:13px}
+ #minihelp{display:block;flex-shrink:0;font-size:12px}
+ .card{padding-inline:15px;border-radius:13px}
+ .card+.card{margin-top:12px}
+ .intro{padding-block:14px 11px}
+ h2{font-size:17px}
+ .line{grid-template-columns:1fr;gap:8px;padding-block:12px}
+ .line:last-child{padding-bottom:15px}
+ h3{padding:0;font-size:13px}
+ .tag{font-size:14px;padding:6px 10px}
+ .lane{gap:6px}.lane.good,.lane.risk{position:relative;padding-left:45px}.legend{position:absolute;top:8px;left:0}
+ .legend{min-width:39px}
+ .hint{margin:12px 1px 9px;font-size:12px}
+ .intro p{font-size:12px}
+}
+@media(min-width:550px) and (max-width:730px){nav{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(min-width:731px){.lane.good,.lane.risk{position:relative;padding-left:51px}.legend{position:absolute;top:7px;left:0}}
+@media(max-width:360px){.draft{display:none}}
+@media print{body{background:white}aside,.tools,.hint{display:none}.layout{display:block}.card{box-shadow:none}.line{break-inside:avoid}header{position:static}}
+</style></head>
+<body>
+<header><div class="wrap bar"><div class="brand">
+<svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5b4bc3"/><g transform="rotate(39 18 18)" stroke="#fff" stroke-width="1.55" stroke-linejoin="round"><path d="M13 22 8.5 8l5 1.5L18 6l4.5 3.5 5-1.5L23 22zM13.5 9.5l3 12.5M22.5 9.5l-3 12.5"/><path d="M13.7 24h8.6a4.3 4.3 0 0 1-8.6 0" fill="white"/></g></svg>
+<b>双打复盘</b><i></i><h1>标签总览</h1><span class="draft">精简版</span></div>
+<div class="tools"><a class="back" id="home" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回复盘</a></div></div></header>
+<div class="wrap layout"><aside><nav aria-label="标签分类"><div class="group cap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>个人</div><a href="#role"><span class="full">参与角色</span><span class="mini">参与角色</span></a><a href="#stroke"><span class="full">击球技术</span><span class="mini">击球技术</span></a><a href="#path"><span class="full">球路</span><span class="mini">球路</span></a><a href="#effect"><span class="full">下一拍效果</span><span class="mini">下一拍效果</span></a><a href="#outcome"><span class="full">得失分表现</span><span class="mini">得失分表现</span></a><div class="group cap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 12h18M8 5v14m8-14v14"/></svg>回合</div><a href="#rally"><span class="full">过程与结果</span><span class="mini">回合标签</span></a></nav>
+<button class="help" id="rules"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.4c-.65.23-.9.66-.9 1.6v.5M12 17v.01"/></svg>怎么防止漏标</button>
+</aside>
+<main><div class="hint"><span id="hint" role="status">灰色表示事实，绿色表示做得好，橙色表示失误或待改进。紫色表示选中或指向。点标签看判断依据。</span><button id="minihelp">防漏标规则</button></div>
+<section class="card" id="role" data-group="个人"><div class="intro"><div class="title"><h2>参与角色</h2><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>个人</span></div><p>同一个人可以先接发，再退防，也可以在搭档击球时做无球动作。</p></div><div class="line"><h3>开局</h3><div class="terms"><div class="lane neutral"><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="把球发向对角发球区的人。要看球从哪支拍子发出，不能只看谁站在前面。" data-tone="">发球</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="面对发球，实际处理第二拍的球员。只有准备动作时，另记接发准备。" data-tone="">接发球</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="发球方第二次触球，即全回合的第三次触球。可以由发球人或其搭档完成。" data-tone="">第三拍</button></div></div></div><div class="line"><h3>整球参与</h3><div class="terms"><div class="lane neutral"><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="至少有一次可确认的击球，包含发球失误。" data-tone="">明确出拍</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="有相应的挥拍、球路变化等迹象，触球人尚不能完全确认。" data-tone="">可能出拍</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="全回合主要在跑位或配合，未见本人明确击球。" data-tone="">无球为主</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="遮挡或画质使触球无法判断。不能直接算击球，也不能当成漏接。" data-tone="">触球待核</button></div></div></div></section><section class="card" id="stroke" data-group="个人"><div class="intro"><div class="title"><h2>击球技术</h2><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>个人</span></div><p>前中后场是常见使用场景。判技术时看触球前后的挥拍、出球弧线和对手如何接到，击球位置和球的去向另记。</p></div><div class="line"><h3>发球</h3><div class="terms"><div class="lane neutral"><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="发球落向对角发球区前部。短发本身不说明是否贴网。" data-tone="">发短球</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="用接近短发的准备动作，突然把球发向对角发球区后部。只看出发深时，记「发后场」。" data-tone="">偷后场</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="发球明显越过前区飞向后部，未必能看出有无欺骗动作。" data-tone="">发后场</button></div></div></div><div class="line"><h3>前场</h3><div class="terms"><div class="lane neutral"><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="拍面轻送，球过网后很快在网前下落。对手提前拦到球，不足以判放网。" data-tone="">放网</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="从低点向上托，球越网后仍明显上升，再向中后场落下。挑得不够深也可以是挑球。" data-tone="">挑球</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="身前迎球，向前顺送，球越过或绕开前场后落向空当。结合挥拍和球速与平抽区分。" data-tone="">推球</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="在网带上方抢高点，短促向下截击。" data-tone="">扑球</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="网前近距离改变球路，把球送向对角网前。" data-tone="">勾对角</button></div></div></div><div class="line"><h3>中场</h3><div class="terms"><div class="lane neutral"><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="常说的抽球。短促加速，出球快、弧线平，常迫使对方迅速挡回或对抽。接发、前场也能打。" data-tone="">平抽</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="主动在前中场拦截回球。只守住位置还没触球时，只写无球观察。" data-tone="">封网</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="接对方杀球时以较小动作借力挡回，多落向前场。" data-tone="">挡杀</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="处理对方杀球的总称。已确认挡杀时，查接杀也应能找到，触球只算一次。" data-tone="">接杀</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="在来球经过身侧或头顶前提前出拍截住。动作明确时优先标具体技术，保留对拦截位置的描述。" data-tone="">拦截</button></div></div></div><div class="line"><h3>后场</h3><div class="terms"><div class="lane neutral"><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="从上手击球点将球打高、打远，飞向对方后场。" data-tone="">高远球</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="上手将球从后场送向对方前场，使球向下落。" data-tone="">吊球</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="高点击球后快速、明显向下进攻。看不清速度时，可先记高点下压。" data-tone="">杀球</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="挥动幅度较短，快速向下突击。无法确认短促发力时只标杀球。" data-tone="">点杀</button></div></div></div><div class="line"><h3>技术待细分</h3><div class="terms"><div class="lane neutral"><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="能看到拍子在上方击球，具体是吊、杀还是高远暂不确定。" data-tone="">上手击球</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="从较高位置向下打，具体技术暂时不能细分。" data-tone="">高点下压</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="在低点被动救起，出球细节不清。若能看清低点上托和明显上升的弧线，可进一步记为挑球。" data-tone="">低位救球</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="在较低位置用较小动作挡回，来球是否为杀球还不能确认。" data-tone="">低挡</button></div></div></div></section><section class="card" id="path" data-group="个人"><div class="intro"><div class="title"><h2>球路</h2><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>个人</span></div><p>方向看击球点和球的去向。中途被截住时，只记看得到的飞行路线。</p></div><div class="line"><h3>方向</h3><div class="terms"><div class="lane neutral"><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="球从击球一侧沿大致相同的纵向区域前进。" data-tone="">直线</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="球横跨球场，向另一侧飞行。" data-tone="">斜线</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="与同一方上一拍的进攻方向相比，有明确的线路变化。" data-tone="">变线</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="同一方连续把球送到相近区域，至少要能核对两拍。" data-tone="">重复落点</button></div></div></div><div class="line"><h3>深浅</h3><div class="terms"><div class="lane neutral"><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="球飞向对方网前或前发球线附近。" data-tone="">前场</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="球被送往前后场之间的区域。" data-tone="">中场</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="球越过中场，飞向对方后部。" data-tone="">后场</button></div></div></div><div class="line"><h3>目标区域</h3><div class="terms"><div class="lane neutral"><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="球直接逼近对手躯干，限制挥拍空间。" data-tone="">追身</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="球朝场地中部或两名防守者之间飞行。" data-tone="">打中路</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="球路明显靠近边线。是否压线需另行核对。" data-tone="">压边线</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="出手时目标区域明显没有人覆盖。要同时看两名对手的位置。" data-tone="">打空当</button></div></div></div></section><section class="card" id="effect" data-group="个人"><div class="intro"><div class="title"><h2>下一拍效果</h2><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>个人</span></div><p>记在上一拍的击球人名下。只有相邻两拍都看清了才记录，不能由此直接判断回球好坏。与技术、球路一起筛选时，三个条件必须出现在同一拍。</p></div><div class="line"><h3>对手下一拍</h3><div class="terms"><div class="lane neutral"><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="对手实际触球点明显低于网带。只见弯腰、跨步或跪地无法确认。" data-tone="">对手低点接球</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="对手在高点击球且出球明显向下。高点打高远、仅举拍、起跳或未接到都不满足。" data-tone="">对手高点下压</button></div></div></div></section><section class="card" id="outcome" data-group="个人"><div class="intro"><div class="title"><h2>得失分表现</h2><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>个人</span></div><p>最后触球的人、得分方和可改进的动作分别记录。一次失分可以没有明确的个人责任。</p></div><div class="line"><h3>得分</h3><div class="terms"><div class="lane good"><span class="legend">做得好</span><button type="button" class="tag good" aria-haspopup="dialog" data-info="本人打出有效球，对方未能回击，结果可确认。" data-tone="做得好">直接得分</button></div></div></div><div class="line"><h3>发接发结果</h3><div class="terms"><div class="lane risk"><span class="legend">待改进</span><button type="button" class="tag risk" aria-haspopup="dialog" data-info="发球直接结束并丢分。由发球人、拍次和结果组合显示，与下网或出界只记一次。" data-tone="待改进">发球失误</button><button type="button" class="tag risk" aria-haspopup="dialog" data-info="接发球员处理发球直接失分。接发成功后被第三拍得分，不算接发直接失误。" data-tone="待改进">接发失误</button></div></div></div><div class="line"><h3>结束动作</h3><div class="terms"><div class="lane risk"><span class="legend">待改进</span><button type="button" class="tag risk" aria-haspopup="dialog" data-info="本人击出的球没有越过网带，回落己方。" data-tone="待改进">下网</button><button type="button" class="tag risk" aria-haspopup="dialog" data-info="球未经对方触拍落在有效边界之外，需看到落点或可靠判定。" data-tone="待改进">出界</button><button type="button" class="tag risk" aria-haspopup="dialog" data-info="有明确的接球分工和处理机会，本人没有接到。责任不清时只记落地未接。" data-tone="待改进">漏接</button></div></div></div><div class="line"><h3>失误性质</h3><div class="terms"><div class="lane risk"><span class="legend">待改进</span><button type="button" class="tag risk" aria-haspopup="dialog" data-info="也叫非受迫性失误。处理时间和空间充足，仍出现直接失误。" data-tone="待改进">主动失误</button><button type="button" class="tag risk" aria-haspopup="dialog" data-info="对方前一拍明显压缩时间或空间，导致被动失误。" data-tone="待改进">受迫失误</button></div></div></div></section><section class="card" id="rally" data-group="回合"><div class="intro"><div class="title"><h2>回合标签</h2><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 12h18M8 5v14m8-14v14"/></svg>回合</span></div><p>描述整球的过程和结果。发球算第一拍。触球存疑时，按更可能的拍数分组，页面用「约」标明估计。</p></div><div class="line"><h3>回合长度</h3><div class="terms"><div class="lane neutral"><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="发球算第一拍，最多打到第三拍。" data-tone="">1–3 拍</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="整球共四到七拍。" data-tone="">4–7 拍</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="整球至少八拍。" data-tone="">8 拍以上</button></div></div></div><div class="line"><h3>回合结果</h3><div class="terms"><div class="lane neutral"><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="可确认本场第一组拿到该分。" data-tone="">一方得分</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="可确认本场第二组拿到该分。" data-tone="">另一方得分</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="结束画面、边线或触球情况不足以确认得分方。" data-tone="">结果待核</button></div></div></div><div class="line"><h3>结束方式</h3><div class="terms"><div class="lane neutral"><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="球落回击球一侧。与个人「下网」关联，同一结果只记一次。" data-tone="">未过网</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="球落在有效边界之外。落点受遮挡时不猜测压线。" data-tone="">出界</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="球在有效场内落地，无人回击，不自动指定失误人。" data-tone="">落地未接</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="有清楚依据证明违例导致回合结束。" data-tone="">其他违例</button><button type="button" class="tag neutral" aria-haspopup="dialog" data-info="可以确定本回合已停止，具体原因仍然看不清。" data-tone="">结束待核</button></div></div></div></section>
+<footer>双打复盘　·　标签说明</footer>
+</main></div>
+<dialog id="details" aria-labelledby="dt"><div class="dialogtop"><span id="place"></span><button id="close" aria-label="关闭">×</button></div><div id="explain"><h2 id="dt"></h2><div id="copy"></div></div></dialog>
+<script>
+'use strict';
+const el=x=>document.getElementById(x), all=(s,root=document)=>[...root.querySelectorAll(s)];
+const cards=all('.card'),nav=document.querySelector('nav'),links=all('nav a'),dlg=el('details');
+const sid=new URLSearchParams(location.search).get('day');if(sid)el('home').href='review.html?day='+encodeURIComponent(sid);else el('home').textContent='返回记录列表';
+function show(place,title,paragraphs,note=''){
+ el('place').textContent=place;el('dt').textContent=title;
+ const copy=el('copy');copy.replaceChildren();
+ for(const text of paragraphs){const p=document.createElement('p');p.textContent=text;copy.append(p)}
+ if(note){const s=document.createElement('small');s.textContent=note;copy.append(s)}
+ dlg.showModal()
+}
+function rules(){
+ show('标注方法','怎么防止漏标',[
+ '从发球看到回合结束。逐拍确认击球人和角色。先独立看挥拍、过网轨迹和对手下一拍，再核对原有标签。前场接发也能平抽，挑球不到后场仍可能是挑球。',
+ '每拍都看四人。脚步、举拍、配合与选择写进个人建议，不再单独打标。',
+ '只补两项判断。谁有机会却漏接，失误属于主动还是受迫。性质最多选一项，可与漏接并存。看不清就留空。',
+ '最后对照回合拍数、末拍和得分方，回看触球存疑处。漏掉一拍、同一拍记给两人、从失分倒推责任，都要重新核对。'
+ ],'示例　接发下网自动计入下网和接发失误。是否受迫另看来球压力。')
+}
+el('rules').onclick=el('minihelp').onclick=rules;
+el('close').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target!==dlg)return;const b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close()};
+document.querySelector('main').addEventListener('click',e=>{
+ const t=e.target.closest('.tag');if(!t)return;
+ const c=t.closest('.card'),group=c.dataset.group,section=c.querySelector('h2').textContent,dim=t.closest('.line').querySelector('h3').textContent;
+ const title=[...new Set([group,section,dim])].join(' / ');
+ show(title,t.textContent,[t.dataset.info],t.dataset.tone?'表现归类　'+t.dataset.tone:'')
+});
+let topSpace=84,selected=-1;
+function highlight(){
+ const visible=cards;
+ let current=visible.filter(c=>c.getBoundingClientRect().top<=topSpace+10).pop()||visible[0];
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-2&&scrollY>1)current=visible.at(-1);
+ const i=cards.indexOf(current);if(i===selected)return;
+ selected=i;
+ links.forEach((a,n)=>{a.classList.toggle('current',n===i);if(n===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ if(i>=0&&nav.scrollWidth>nav.clientWidth){
+  const item=links[i];nav.scrollLeft=item.offsetLeft+item.offsetWidth/2-nav.clientWidth/2
+ }
+}
+function size(){
+ const bar=document.querySelector('header').offsetHeight;
+ const mobile=matchMedia('(max-width:730px)').matches;
+ document.documentElement.style.setProperty('--bar',bar+'px');
+ topSpace=mobile?bar+nav.offsetHeight+14:bar+18;
+ document.documentElement.style.setProperty('--top',topSpace+'px');selected=-1;highlight()
+}
+links.forEach((a,i)=>a.onclick=e=>{
+ e.preventDefault();
+ try{history.replaceState(null,'',a.hash)}catch(_){}
+ cards[i].scrollIntoView({block:'start'});highlight()
+});
+window.addEventListener('scroll',highlight,{passive:true});
+window.addEventListener('resize',size);size();
+if(links.some(a=>a.hash===location.hash))requestAnimationFrame(()=>{el(location.hash.slice(1)).scrollIntoView();highlight()});
+</script>
+</body></html>

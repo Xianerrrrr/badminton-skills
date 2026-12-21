@@ -1,0 +1,1440 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双打复盘</title><style>
+:root{--bg:#f7f8fa;--ink:#1b1d24;--dim:#646978;--line:#e3e4eb;--accent:#5644bf;--wash:#f1efff;--ring:#c9c2ff;--shadow:0 1px 3px #1b1e2906}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{background:var(--bg);color:var(--ink);font:14px/1.52 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}input,select,button{font:inherit;color:inherit;accent-color:var(--accent)}input,select,button,.segment{border:1px solid var(--line);border-radius:8px;background:white}input,select,button{min-height:35px;padding:6px 11px;font-size:13px;transition:background .12s,color .12s}button,a,select,summary{cursor:pointer;touch-action:manipulation}button{font-weight:520;white-space:nowrap}button:disabled{cursor:default;opacity:.43}button:hover:not(:disabled),select:hover{background:#f1f2f7}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1392px;padding:0 clamp(16px,3vw,44px);margin:auto}
+.row,.flex,.switch,.filters,.navline,.brand,.segment,.quick{display:flex;gap:10px;align-items:center}.row,.navline{justify-content:space-between}.row,.filters,.switch,.quick,.navline{flex-wrap:wrap}
+header{background:#fff;border-bottom:1px solid var(--line)}header .row{min-height:63px;padding-block:10px}h1{font-size:18px;letter-spacing:.02em;font-weight:670}h2{font-size:16px;line-height:1.5;font-weight:630}h3{font-size:13px;font-weight:620}small,.muted,.period,#position,.foot,.meta{color:var(--dim);font-size:12px}
+.brand{gap:11px}.brand svg{width:31px;height:31px}.date{color:var(--dim);border-left:1px solid var(--line);padding-left:14px;margin-left:3px;font-size:13px}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:20px 0 13px}.tabs button{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;font-size:14px;gap:2px}.tabs small{font-size:12px;font-weight:400}.tabs .active small{color:inherit}
+button.active,button.active:hover:not(:disabled){background:var(--wash);color:var(--accent);border-color:var(--ring);font-weight:620}
+.segment{gap:1px;padding:3px}.segment button{font-size:13px;padding:4px 14px;min-height:28px;border:0;border-radius:5px;color:#525663}.segment .active,.segment .active:hover:not(:disabled){background:var(--wash);color:var(--accent)}
+.filters{margin-bottom:18px;gap:9px;font-size:13px}.filters select{min-height:36px;max-width:155px}.filters input{width:100%;min-width:0;min-height:36px;padding-left:33px;background:white}#reset{background:transparent;color:var(--dim);border:0;padding:5px}#reset:hover{color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(0,1.84fr) minmax(344px,1fr);gap:16px 20px;align-items:start}.surface{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden}
+.head{padding:14px 17px}.head b{font-size:16px;color:var(--accent);letter-spacing:.04em}.head .flex{flex-wrap:wrap;gap:10px}.chip{color:#414451;background:#f3f4f7;border-radius:5px;font-size:12px;padding:3px 8px;font-weight:560}.period,.clock{font:12px ui-monospace,SFMono-Regular,monospace}
+.media{aspect-ratio:800/448;display:grid;position:relative;place-items:center;background:#16191e}.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.media p{color:white;padding:20px}.controls{padding:12px 15px}.player a,.controls label{font-size:12px}.switch{gap:6px}.switch button,.switch select{font-size:13px;padding:5px 10px;min-height:32px}.key{color:var(--accent);border:0;background:transparent}.tune{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.tune .flex{margin-bottom:9px}.tune input[type=range]{padding:0;flex:1;min-width:40px;min-height:20px}.tune label{display:flex;align-items:center;gap:3px}.tune input[type=checkbox]{min-height:auto}
+.navline{margin-top:12px}.navline button{min-width:100px}.navline .forward,.navline .forward:hover:not(:disabled),.grid button.active,.grid button.active:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:white}
+aside{grid-column:2;grid-row:1/span 2;min-width:0}.summary,.evaluation{padding:19px 20px}.summary{border-bottom:1px solid var(--line)}.summary p,.point p,.observed{font-size:15px;line-height:1.78;margin-top:7px;overflow-wrap:anywhere}.summary .meta{margin-top:10px;line-height:1.6}.summary button{border:none;background:transparent;min-height:26px;color:var(--accent);padding:2px 0;font-size:12px}#place{font-size:12px;color:var(--dim)}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0 10px}.people button{display:grid;text-align:center;gap:3px;padding:7px 1px;border-radius:8px;min-width:0;font-weight:610;font-size:14px}.people small{font-size:11px;font-weight:450;line-height:1.4}.people .active small{color:inherit}.profile{line-height:1.8;font-size:12px;color:var(--dim)}.point{margin-top:17px}.point h3{display:flex;align-items:center;gap:7px}.point h3:before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:#329371}.risk h3:before{background:#c18543}.point p{margin-top:4px}.point p.blank{color:var(--dim);font-size:14px}.next{background:#f6f5ff;border-radius:9px;padding:13px 15px}.next h3{color:var(--accent)}.next h3:before{display:none}.observed{margin-top:12px;color:#555b68;font-size:14px}.directory{grid-column:1;min-width:0;padding:16px}.directory h2{font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(41px,1fr));gap:5px;margin:12px 0 1px}.grid button{padding:4px 0;min-height:33px;font-size:13px;background:#f6f7fa;border:1px solid transparent;border-radius:6px;font-weight:470}.grid button:hover:not(:disabled){background:var(--wash);color:var(--accent)}.quick{margin:18px 0 12px;gap:7px;font-size:13px}.quick button{font-size:12px;padding:4px 10px;min-height:31px;color:#505467}.empty{text-align:center;padding:50px 10px}.empty p{margin:0 0 14px}.guide{font-size:13px;line-height:1.8;color:var(--dim);padding:12px 16px;margin:10px 0}.guide p{margin:6px 0}.guide summary{font-weight:570;color:#393c48}.foot{padding:6px 0 27px}
+@media(max-width:1110px){.wrap{padding:0 18px}.tabs button{padding:8px}.segment button{padding-inline:11px}.filters{gap:7px}.summary,.evaluation{padding:16px}.controls{padding:10px}.summary p,.point p{font-size:14px}main{gap:14px}}
+@media(max-width:925px){main{display:flex;flex-direction:column}main>*{width:100%}.tabs button{flex-direction:column;gap:1px}.tabs{margin-top:13px}.summary p,.point p{font-size:15px}.grid{grid-template-columns:repeat(auto-fill,minmax(43px,1fr))}.filters{margin-bottom:12px}.point{margin-top:14px}}
+@media(max-width:660px){.wrap{padding:0 11px}.wide{display:none}.brand svg{width:26px;height:26px}.brand{gap:8px}.date{font-size:11px;padding-left:9px}h1{font-size:16px}header .row{min-height:51px;gap:5px}.tabs{gap:4px;margin:10px 0 8px}.tabs button{padding:6px 0;font-size:12px}.tabs small{font-size:10px}.filters .segment{flex:1}.segment button{flex:1;padding-inline:5px}.filters select{max-width:111px;font-size:12px;padding:5px}.filters input{min-height:35px;font-size:14px}.head{padding:10px}.head h2,.head b{font-size:14px}.head .flex{gap:6px}.period{font-size:10px}.chip{padding:2px 5px}.switch{gap:4px}.switch button{font-size:12px;padding:5px 7px}.controls .flex{gap:6px}.navline button{min-width:80px}.navline{margin-top:9px}.summary,.evaluation,.directory{padding:14px}.grid{grid-template-columns:repeat(auto-fill,minmax(35px,1fr))}.people button{padding:7px 0}.row{gap:7px}.filters{margin-bottom:10px}#source{font-size:11px}#result{font-size:11px}.foot{gap:10px}.quick{gap:6px}.point p{line-height:1.7}}
+@media(max-width:390px){.date{display:none}.filters select{max-width:95px}.key{max-width:92px;white-space:normal}.head .period{display:none}}
+@media(min-width:1120px){.grid{grid-template-columns:repeat(13,1fr)}}
+@media(min-width:1320px){.grid{grid-template-columns:repeat(15,1fr)}}
+@media(max-width:660px){.grid button{min-height:36px}}
+/* 回合放在场次和播放器之间。 */
+.tabs{margin:15px 0 10px}
+.filters{margin-bottom:10px}
+#how{border:none;background:none;padding:6px;color:var(--accent)}
+#tips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;line-height:1.7}
+#tips button{font-size:12px;min-height:30px;padding:4px 9px}
+#tips small{margin-left:3px}
+.directory{margin:0 0 13px;padding:11px 15px 13px}
+.grid{grid-template-columns:repeat(22,minmax(0,1fr));margin:8px 0 0;gap:5px}
+.grid button{min-height:31px;padding:3px 0}
+.grid button.active{font-weight:650}
+aside{grid-row:1}
+.head{padding:11px 15px}
+.media{aspect-ratio:2/1;overflow:hidden}
+.media video{cursor:pointer}
+.controls{padding:10px 14px}
+.tune{margin-top:9px;padding-top:8px}
+#frame:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#101216;border:none;border-radius:0}
+#frame:fullscreen .media{flex:1;min-height:0;width:100%;aspect-ratio:auto;background:#101216}
+#frame:fullscreen .head,#frame:fullscreen .controls{background:white}
+#frame:fullscreen .head{display:none}
+#frame:fullscreen .controls{padding-inline:clamp(12px,6vw,100px)}
+#save{font-size:12px}
+#quality{font-variant-numeric:tabular-nums}
+@media(max-width:1000px){
+ .grid{grid-template-columns:repeat(15,minmax(0,1fr))}
+ .controls{padding-inline:10px}
+}
+@media(max-width:660px){
+ .tabs{margin:9px 0 8px}
+ .directory{padding:10px;margin-bottom:10px}
+ .grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+ .grid button{font-size:12px;min-height:32px}
+ .head{padding:9px 10px}
+ .filters{gap:5px}
+
+
+ .filters .segment{min-width:180px}
+ .controls>.row{gap:6px}
+ .controls .switch{gap:4px}
+ .controls .switch button{padding:4px 6px;font-size:12px}
+ #tips{gap:5px}
+ #source{font-size:10px}
+ .tune .row .switch:last-child{margin-left:auto}
+}
+@media(max-width:365px){
+ .grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .filters .segment{min-width:160px}
+
+ #source{display:none}
+}
+
+
+html{scroll-padding-top:10px}
+main,main>*,.playColumn,aside{min-width:0}
+.brand{color:var(--ink)}.brand:hover,.mode a:hover{text-decoration:none}
+.topbar{position:relative}.catalog{font-size:13px;white-space:nowrap}
+.mode{display:flex;align-items:center;gap:6px}
+.mode a{padding:7px 16px;font-size:14px;color:#616478;font-weight:540;border-radius:8px}
+.mode a.here,.mode a:hover{background:var(--wash);color:var(--accent)}
+#byFilter{padding:15px 19px;margin-top:17px}
+.finderline,.pickrow,.pairLine,.personalHit{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.finderline+.finderline{margin-top:12px}
+.finderline strong,.pairLine strong{font-size:13px;font-weight:590}
+.finderline strong{min-width:48px}
+.grouping,.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.grouping{flex:1;min-width:0}
+:is(#groups,#roundGroups) button{padding:5px 12px;min-height:31px}
+.choicePanel{border-top:1px solid var(--line);margin:14px 0 0;padding:12px 0 0;max-height:245px;overflow:auto}
+.pickrow{align-items:flex-start;flex-wrap:nowrap}
+.pickrow+.pickrow{margin-top:7px}
+.pickrow small{min-width:85px;padding-block:5px}
+.pill{display:inline-flex;min-height:0;font-size:12px;border-radius:6px;color:#48526b;padding:4px 9px;background:#f1f4f8;border:1px solid transparent;line-height:1.5;font-weight:490;white-space:normal;text-align:left}
+.pill.good{color:#136b53;background:#e8f6f0}
+.pill.risk{color:#955320;background:#fff1e4}
+.pill:hover:not(:disabled),.pill.active,.pill.selected,.pill.active:hover:not(:disabled){background:#f0edff;border-color:#bfb6fa;color:#4b3ab1}
+.pill.active::before{content:"✓";margin-right:4px}
+.tagCount{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;margin-left:6px;opacity:.78}
+.pickrow .noMatch{background:#f8f9fb;color:#747988}
+#applied{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+#clearTags{border:none;color:var(--accent);min-height:auto}
+#filterResults{margin-bottom:13px;padding:10px 16px 14px}
+.violet{color:#674ab5}.blue{color:#305da4}.teal{color:#227b75}.rose{color:#ae4667}
+.pairLine{margin-top:13px;align-items:flex-start}
+.pairLine strong{min-width:79px;padding-top:3px}
+.pairLine>div{flex:1}
+@media(min-width:970px){.mode{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}}
+@media(max-width:660px){
+ .topbar{flex-wrap:wrap}.mode{order:5;width:100%;justify-content:space-between;padding-top:6px}
+ .mode a{flex:1;text-align:center;white-space:nowrap;padding:6px 0}
+ .catalog{font-size:12px}
+ #byFilter{padding:12px;margin-top:12px}
+ .finderline{gap:5px}
+ #filters{flex:1;min-width:155px}
+ .finderline strong{min-width:0;display:none}
+ :is(#groups,#roundGroups) button{font-size:12px;padding:4px 8px}
+ .pickrow small{min-width:66px;font-size:11px}
+ .pickrow{gap:7px}
+ .pickrow .pill{font-size:12px;padding:4px 7px}
+ .grouping{gap:5px}
+ .choicePanel{max-height:192px}
+ #filterResults{padding:10px}
+ .teamwork{padding:14px}.pairLine strong{min-width:64px}
+}
+
+#scope:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:10px 13px;background:var(--wash);border-radius:9px;margin:14px 0;font-size:13px;color:var(--accent);overflow-wrap:anywhere}
+#scope button{color:inherit;font-size:12px;min-height:30px;padding:3px 8px}
+#filterResults .row{flex-wrap:wrap;gap:6px}
+.controls label{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.controls label input{min-height:0;margin:0}
+.controls .flex{gap:14px}
+.controls #sound:not([hidden]){display:grid;place-items:center;width:34px;height:32px;padding:0}
+#sound[hidden],#sound[aria-pressed="false"] .waves,#sound[aria-pressed="true"] .quiet{display:none}
+#sound[aria-pressed="true"]{color:var(--accent);background:var(--wash);border-color:var(--ring)}
+
+.evaluation{padding-top:16px}
+.people{margin:0 0 15px;background:#f4f5f8;padding:3px;gap:2px;border-radius:10px}
+.people button{display:block;background:none;border:0;padding:6px 0;min-height:34px;color:#555e73;font-weight:540}
+.people button.active,.people button.active:hover{background:white;color:var(--accent);box-shadow:0 1px 4px #18204a1a;font-weight:650}
+#assessment{display:grid;gap:10px}
+.judgment{display:grid;grid-template-columns:54px 1fr;align-items:baseline;line-height:1.85;color:#444b59}
+.judgment button{border:0;min-height:0;padding:0;background:transparent;line-height:inherit;color:var(--ink);font-size:14px}
+.judgment button:hover{color:var(--accent);text-decoration:underline}
+.praise h3{color:#137257}.improve h3{color:#a45112}
+.more{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.personalHit{gap:5px}
+@media(max-width:660px){
+ .controls.row,.controls .switch{gap:5px}
+ .evaluation{padding-top:13px}
+ .controls .flex{margin-left:auto}
+ .more .catalog{font-size:13px}
+}
+#whoRow{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#roundChoices{border-top:none;padding:0;margin:10px 0 0 58px}
+#byFilter{margin-bottom:14px}
+@media(max-width:820px){.mode a{font-size:13px;padding:7px 10px}.date{display:none}}
+@media(max-width:660px){#roundChoices{margin-left:0}.finderline strong{display:block;min-width:30px}.finderline{align-items:flex-start}#whoRow{align-items:center}}
+#whole{display:grid;grid-template-columns:1fr 1fr 1.2fr auto;margin:12px 0 0;gap:6px}
+#whole dt{font-size:12px;color:var(--dim)}
+#whole dd{margin:3px 0 0;font-size:14px;font-weight:600;line-height:1.6;white-space:nowrap}
+#whole dd button{color:inherit;border:none;padding:0;background:none;min-height:0;font:inherit}
+#whole dd button:hover{color:var(--accent);text-decoration:underline}
+#mine .shotNote{display:grid;gap:6px;min-width:0}
+#mine .shotNote+.shotNote{margin-top:7px}
+#mine .shotLabel{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;color:#353b50;font-size:13px;font-weight:640;margin:2px 0;line-height:1.6}
+#mine .shotLabel:after{content:"";flex:1;height:1px;background:var(--line)}
+.shotOrder,.shotCue{white-space:nowrap}
+.shotCue{display:inline-flex;align-items:center;gap:5px}
+.shotCue.good,.cueText.good{color:#097353}
+.shotCue.risk,.cueText.risk{color:#a84b0b}
+.cueIcon{box-sizing:border-box;width:14px;height:14px;display:inline-grid;place-items:center;border:1.4px solid currentColor;border-radius:50%;font:750 11px/1 Arial,sans-serif}
+.cueCaption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.cueText{font-weight:610}
+@media(max-width:390px){#mine .shotLabel{column-gap:8px}.shotCue{gap:3px}}
+@media(max-width:345px){
+ #whoRow>strong{display:none}
+ #filters button{font-size:12px;padding-inline:3px}
+}
+@media(forced-colors:active){.cueText{text-decoration:underline}}
+@media(max-width:380px){#whole dd{font-size:13px}#whole{gap:4px}}
+.summary button.pill{background:#f3f4f8;color:#4c566c;border-radius:6px;padding:3px 8px;line-height:1.55;border:1px solid transparent;font-weight:500}
+.summary button.pill:hover{color:var(--accent);border-color:var(--ring);background:var(--wash)}
+
+#mine{display:grid;gap:9px;margin:0 0 3px;min-width:0}
+.personalHit{gap:5px}
+.personalHit+.personalHit{border-left:1px solid var(--line);padding-left:8px}
+.more{text-align:right;margin-top:14px;padding-top:10px}
+#people{margin-bottom:14px}
+#assessment .judgment button{font-weight:500}
+#results{display:grid;gap:5px;margin-top:10px}
+.gameMatches{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px;align-items:start}
+.gameMatches>span{color:var(--dim);font-size:12px;line-height:25px}
+.matchNumbers{display:flex;flex-wrap:wrap;gap:4px}
+.matchNumbers button{padding:0;width:26px;min-height:25px;font-size:12px;font-weight:510;line-height:1;background:#f4f5f9;border-color:transparent;border-radius:5px}
+.matchNumbers button:hover:not(.active){color:var(--accent);border-color:var(--ring);background:var(--wash)}
+.matchNumbers button.active,.matchNumbers button.active:hover{background:var(--accent);color:white;border-color:var(--accent)}
+@media(max-width:660px){
+ #results{gap:7px}
+ .gameMatches{grid-template-columns:40px minmax(0,1fr);gap:4px}
+ .gameMatches>span{font-size:11px;line-height:29px}
+ .matchNumbers{gap:4px}
+ .matchNumbers button{width:28px;min-height:29px}
+}
+#filterResults{padding-block:0}
+#filterResults>summary{display:flex;align-items:center;gap:14px;min-height:42px;list-style:none;user-select:none}
+#filterResults>summary::-webkit-details-marker{display:none}
+#filterResults[open]>summary #currentMatch,#filterResults[open] .collapseLabel span+span,#filterResults:not([open]) .collapseLabel span:first-child{display:none}
+.collapseLabel{margin-left:auto;display:flex;gap:4px;align-items:center;color:var(--accent);font-size:13px}
+.collapseLabel svg{display:block;flex:none;width:16px;height:16px}
+#filterResults[open] .collapseLabel svg{transform:rotate(180deg)}
+#results{margin:0 0 14px}
+@media(min-width:1000px){.matchNumbers button{width:clamp(23px,calc((100% - 164px) / 42),28px)}}
+.strokeScope{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:13px;margin-bottom:7px}
+.strokeScope button{color:var(--accent);background:none;border:0;padding:0;min-height:26px}
+
+.matchNumbers button[data-rally$="a"]{width:35px}
+#serveReview:not([hidden]){display:inline-block;margin-left:8px;text-align:right;font-size:12px;color:var(--muted,#64697f);text-decoration:none}
+#serveReview:hover,#serveReview:focus-visible{color:#5744ca;text-decoration:underline}
+
+#study{margin:15px 0 13px;padding:14px 16px}
+#study small{margin-left:5px;color:var(--dim);font-weight:400}
+#caseList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+#caseList button{padding:7px 10px;font-size:13px;text-align:left;background:var(--bg);border:1px solid transparent}
+#caseList button:hover{border-color:var(--ring)}
+#caseList button.active{background:var(--accent);color:white}
+#coaching{padding:18px 19px}
+#coaching section{margin-top:16px}
+#coaching h3{font-size:13px;font-weight:600;margin-bottom:4px;color:var(--dim)}
+#coaching p{line-height:1.72;font-size:15px}
+#coaching p+h3{margin-top:13px}
+
+@media(max-width:780px){#caseList{grid-template-columns:repeat(2,minmax(0,1fr))}#caseList button{font-size:12px;padding:6px 4px;text-align:center}#study{padding:10px}#coaching{padding:14px}}
+
+#assessment .field,.evaluation .judgment{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:7px;align-items:baseline;font-size:14px;line-height:1.7}
+#assessment .field>span{font-size:13px;color:#606a7f;font-weight:540}
+#assessment .field p{font-size:14px;line-height:1.7;color:#272c39;margin:0}
+#assessment [hidden]{display:none!important}
+.explainEffect{display:block;margin-top:8px;color:var(--dim);font-size:12px;line-height:1.6}
+#assessment{grid-template-columns:minmax(0,1fr)}
+#normal .summary{padding-block:15px}
+#normal .duo{padding-block:14px 17px}
+#pairPick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(205px,68%);gap:2px;padding:3px;background:#f4f5f8;border-radius:10px}
+#pairPick button{border:0;min-height:32px;padding:4px 5px;background:none;color:#555e73;font-size:13px;font-weight:550;line-height:1.45;white-space:nowrap}
+#pairPick button.active{color:var(--accent);background:#fff;box-shadow:0 1px 4px #18204a1a;font-weight:650}
+#pairPick button:not(.active):hover{color:var(--accent)}
+#teamRows{margin-top:10px}
+#pairNotes{display:grid;gap:9px;margin-top:12px}
+.pairField{display:grid;align-items:baseline;grid-template-columns:4.4em minmax(0,1fr);gap:7px;font-size:14px;line-height:1.7;color:#272c39}
+.pairField h3{color:#606a7f;font-weight:610}
+.pairField.strength h3{color:#137257}
+.pairField.issue h3{color:#a45112}
+.pairField.advice h3{color:#606a7f}
+.noPair{font-size:13px;color:var(--dim)}
+#personalTitle{margin-bottom:10px}
+@media(max-width:380px){
+ #pairPick button{padding-inline:2px}
+ .pairField{grid-template-columns:4em minmax(0,1fr)}
+}
+
+/* Keep the native picker, with an identical centered chevron on every platform. */
+.selectBox{--inset:9px;display:inline-flex;position:relative;flex:none;align-items:center;vertical-align:middle}
+.selectBox select{
+ -webkit-appearance:none;appearance:none;display:block;margin:0;height:36px;min-height:0;
+ padding:0 calc(var(--inset) + 22px) 0 11px;line-height:1.4;font-size:13px;
+ color:var(--ink);background-image:none;cursor:pointer
+}
+.selectBox>svg{position:absolute;display:block;right:var(--inset);top:50%;transform:translateY(-50%);pointer-events:none;color:#60697c}
+.selectBox select:disabled{cursor:default;color:var(--dim);opacity:1;background-color:#f7f8fa}
+.selectBox select:disabled+svg{color:#9299aa}
+#speed{height:32px}
+#session{height:40px}
+@media(max-width:660px){
+ .selectBox{--inset:6px}
+ .selectBox select{font-size:12px;padding-left:8px}
+ #kind{height:36px}
+ #speed{height:32px}
+}
+@media(max-width:345px){
+ #whoRow>strong{display:none}
+ #filters button{font-size:12px;padding-inline:3px}
+}
+@media(forced-colors:active){
+ .selectBox select{appearance:auto;padding-right:8px}
+ .selectBox>svg{display:none}
+}
+
+#assessment #advice:not([hidden]){display:grid;gap:7px;min-width:0;padding:13px 14px 14px;border-radius:10px;background:var(--wash);overflow-wrap:anywhere}
+#assessment .adviceTitle{color:var(--accent);display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:650;margin:0}
+#assessment .adviceTitle small{font-size:12px;color:#606a7f;font-weight:500}
+#assessment .advicePoint{margin:0 0 2px;font-size:15px;line-height:1.6;color:var(--ink);font-weight:650}
+#assessment #advice .field{grid-template-columns:4em minmax(0,1fr)}
+#assessment #advice .field>span{color:#50477a;font-weight:600}
+@media(max-width:400px){#assessment #advice:not([hidden]){padding:11px}}
+.summaryWrap{max-width:1160px}
+#compareClips:not(:empty){border-top:1px solid var(--line);margin-top:17px;padding-top:16px;font-size:13px}
+#compareClips strong{margin-right:5px}
+#compareClips a{color:var(--accent);background:var(--wash);padding:6px 10px}
+.rankItem small{background:#f3f4f8;border-radius:4px;text-align:center;padding:1px 3px;font-variant-numeric:tabular-nums}
+.rankItem span{font-weight:590}
+.peoplebar{margin:22px 0 14px}
+.selectProfile,.rankFilters,#rankGroup,#rankType{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.selectProfile a{padding:8px 22px;background:white;border:1px solid var(--line);border-radius:8px;font-weight:580}
+.selectProfile a.active,.selectProfile a:hover,.primaryLink{color:white;background:var(--accent);border-color:var(--accent);text-decoration:none}
+.profileTop,.insight,.spread,.recommendations,.rankCard{padding:22px 25px;margin-bottom:16px}
+.profileTop h2{font-size:26px}
+.primaryLink{padding:8px 15px;border-radius:8px;font-size:13px}
+#figures{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding-top:19px;margin-top:20px}
+#figures>*{display:flex;align-items:start;flex-direction:column;gap:3px;border-right:1px solid var(--line);padding-left:20px}
+#figures>*:first-child{padding-left:0}
+#figures>*:last-child{border:none}
+#figures b{font-size:24px;font-weight:610;line-height:1.3}
+#reviewBlocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.insight h2.good,.tagLink.good{color:#117659}
+.insight h2.risk,.tagLink.risk{color:#9b5018}
+.verdict{font-size:15px;margin-top:10px;line-height:1.75}
+.example{padding-top:13px;border-top:1px solid #eceef4;margin-top:15px}
+.evidence{display:block;font-size:13px;line-height:1.75;color:#555c70;margin-top:6px}
+.evidence:hover{color:var(--accent)}
+.tagLink{font-weight:620}
+.recommendations{background:#f6f5ff;border-color:#e6e2f9}
+.recommendations p{display:flex;align-items:start;gap:10px;margin-top:12px;line-height:1.75}
+.recommendations b{display:flex;width:23px;height:23px;flex-shrink:0;border-radius:50%;background:#e7e3fc;color:var(--accent);justify-content:center;align-items:center;font-size:12px}
+.pill strong{font-size:12px;margin-left:7px}
+#myTags .pill{font-size:13px}
+#myTags .pairLine{padding-top:12px;border-top:1px solid #eeeff5}
+.rankTop h2{font-size:19px}
+.rankLead{font-size:13px;color:var(--dim);margin:7px 0 15px}
+.rankFilters{justify-content:space-between}
+.rankFilters label{display:flex;gap:6px;cursor:pointer;align-items:center;color:var(--dim);font-size:13px}
+.rankFilters input[type=checkbox]{min-height:0;margin:0}
+#rankType{margin-bottom:12px}
+#rankType button{display:inline-flex;align-items:baseline;gap:6px;padding:5px 11px;min-height:33px;font-weight:570}
+#rankType button span{color:var(--dim);font-weight:450;font-size:12px}
+#rankType button.active,#rankType button.active span{background:var(--accent);color:white;border-color:var(--accent)}
+#rankRule button{margin-left:10px;border:0;color:var(--accent);min-height:0;padding:0}
+#rankGroup button.active{background:var(--wash);color:var(--accent);border-color:#bdb2fe}
+#rankRule,.rankNote{font-size:13px;margin:13px 0 5px;line-height:1.65;color:var(--dim)}
+#rankRule{color:var(--accent)}
+.rankRow{display:grid;grid-template-columns:1.25fr repeat(4,1fr);align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid #edeef4}
+.rankLabel{display:flex;align-items:flex-start;flex-direction:column;gap:4px}
+.rankLabel .pill{font-size:13px;cursor:default}
+.rankItem{display:flex;align-items:center;gap:12px;position:relative;padding-bottom:9px}
+.rankItem span{margin-left:auto;color:var(--ink);font-variant-numeric:tabular-nums}
+.rankItem:after{content:"";height:4px;background:linear-gradient(to right,#8978d4 var(--ratio),#f0f1f5 var(--ratio));position:absolute;bottom:0;width:100%;border-radius:5px}
+.rankItem.absent{opacity:.55}
+@media(max-width:820px){
+ .rankRow{gap:10px}.rankItem{gap:5px;font-size:13px}.rankLabel small{font-size:11px}
+ .profileTop,.insight,.spread,.recommendations,.rankCard{padding:18px}
+ .selectProfile a{padding:7px 15px}
+}
+@media(max-width:660px){
+ .peoplebar{margin-block:12px}
+ .selectProfile{gap:4px}
+ .selectProfile a{font-size:13px;padding:6px 9px}
+ #session{height:34px}
+ #reviewBlocks{display:block}
+ .profileTop,.insight,.spread,.recommendations,.rankCard{padding:15px;margin-bottom:12px}
+ .profileTop h2{font-size:23px}.primaryLink{font-size:12px;padding:7px 10px}
+ #figures{padding-top:12px;margin-top:12px;gap:4px}
+ #figures>*{padding:0 1px;border:none;align-items:center}
+ #figures small{font-size:10px;line-height:1.4;text-align:center}
+ #figures b{font-size:19px}
+ #rankType{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+ #rankType button{font-size:12px;gap:3px;padding:5px 1px;justify-content:center}
+ #rankType button span{font-size:10px}
+ .rankFilters label{white-space:nowrap}
+ #rankGroup{gap:5px}
+ #rankGroup button{font-size:12px;padding:4px 6px;min-height:31px}
+ .rankRow{grid-template-columns:repeat(4,1fr);gap:9px}
+ .rankLabel{grid-column:1/-1;flex-direction:row;align-items:center;gap:9px}
+ .rankItem{gap:3px;font-size:12px}
+ .rankItem small{font-size:10px}
+ .rankItem b{white-space:nowrap}
+ .rankLabel .pill{font-size:12px}
+}
+
+.spread h2+small{display:flex;align-items:center;gap:12px;font-size:12px}
+.spread h2+small span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.spread h2+small span::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.legendFact{color:#535e74}.legendGood{color:#136b53}.legendRisk{color:#955320}
+@media(max-width:420px){.spread .row{flex-wrap:wrap;gap:6px}.spread h2+small{gap:8px}}
+
+@media(max-width:410px){#rankType button span{display:none}#rankType button{font-size:11px}}
+
+@media(max-width:389px){
+ .selectProfile a{padding-inline:7px}
+ .rankFilters label{font-size:12px;gap:4px}
+ .rankFilters{gap:6px}
+ #rankGroup{gap:3px}
+ #rankGroup button{padding-inline:5px}
+}
+@media(max-width:345px){
+ .selectProfile a{padding-inline:5px}
+ .peoplebar{gap:4px}
+ #rankGroup button{font-size:11px;padding-inline:3px}
+}
+body.loading{visibility:hidden}
+.loadProblem{margin:15vh auto;line-height:2}
+.archive{max-width:1110px;padding-bottom:45px}
+.archiveHead{margin:38px 0 20px}.archiveHead h1{font-size:25px;letter-spacing:.03em}
+#summary,.dateBlock span,.recordInfo p,.stat{color:var(--dim);font-size:13px}
+.record{display:grid;grid-template-columns:140px minmax(160px,1fr) auto auto;align-items:center;gap:26px;padding:24px 28px;margin:12px 0}
+.record:hover{border-color:var(--ring)}
+.dateBlock{display:grid;border-right:1px solid var(--line);gap:3px}
+.dateBlock b{font-size:20px;letter-spacing:.01em}
+.recordInfo h2{font-size:17px;margin-bottom:5px}
+.recordInfo,.stat{overflow-wrap:anywhere}
+.recordLinks,.dayBar{display:flex;align-items:center;gap:19px}
+.recordLinks{font-size:13px;font-weight:530}
+.recordLinks a{white-space:nowrap}
+.recordLinks .goReplay{background:var(--accent);color:white;padding:9px 16px;border-radius:8px;font-weight:590}
+.goReplay:hover{text-decoration:none;background:#4635a7}
+.dayBar{margin:16px 0 10px;gap:10px;flex-wrap:wrap}
+#archive{font-size:14px;margin-right:5px;color:#555878}
+#datePick{max-width:min(285px,52vw)}
+#periodPick{max-width:36vw}
+#tabs{display:flex;flex-wrap:wrap}
+#tabs button{flex:1 1 110px}
+.manyDates #tabs button{flex-basis:188px}
+.manyDates .gameMatches{grid-template-columns:152px 1fr}
+.manyDates .gameMatches>span{white-space:normal;line-height:1.5;align-self:center}
+#filters{flex-wrap:wrap}
+#people button,#pairPick button,#filters button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#people{grid-template-columns:repeat(4,minmax(0,1fr))}
+#people button{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#filters button{max-width:160px;flex:auto}
+#filters{max-width:100%}
+#rankNav{white-space:nowrap}
+#session{max-width:min(280px,100%)}
+#rankingList.expandedRanks .rankRow{grid-template-columns:repeat(4,minmax(0,1fr))}
+#rankingList.expandedRanks .rankLabel{grid-column:1/-1;flex-direction:row;align-items:center;gap:9px}
+.rankItem b,.selectProfile a{overflow-wrap:anywhere;white-space:normal}
+#whole{grid-template-columns:repeat(2,minmax(0,1fr))}
+#whole dd,#whole button{white-space:normal;overflow-wrap:anywhere}
+@media(min-width:1000px){body:not(.manyDates) #whole{grid-template-columns:1fr 1fr 1.4fr auto}}
+@media(max-width:900px){
+ .record{grid-template-columns:110px 1fr auto;gap:14px 18px;padding:18px 20px}
+ .recordLinks{grid-column:1/-1;border-top:1px solid #eceef3;padding-top:14px}
+ .goReplay{margin-left:auto}
+}
+@media(max-width:660px){
+ .record{grid-template-columns:auto 1fr;gap:12px;padding:17px}
+ .dateBlock{grid-column:1;grid-row:1;border-right:0}
+ .dateBlock b{font-size:18px}
+ .recordInfo{grid-row:2;grid-column:1/-1}
+ .recordInfo h2{font-size:15px}
+ .record .stat{grid-column:2;grid-row:1;justify-self:end}
+ .recordLinks{gap:14px;font-size:12px}
+ .recordLinks .goReplay{padding:8px 11px}
+ .archiveHead{margin:22px 0 15px}.archiveHead h1{font-size:21px}
+ #summary{font-size:12px}
+ .dayBar{gap:7px;margin:10px 0}
+ #archive{font-size:12px}
+ #datePick{max-width:43vw}
+ #tabs button{flex-basis:59px}
+ .manyDates .gameMatches{grid-template-columns:1fr}
+ .manyDates .gameMatches>span{font-size:12px}
+ .mode a{padding-inline:2px;font-size:12px}
+ .rankItem{min-width:0}.rankItem b{max-width:7em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ #filters button{max-width:106px}
+ .peoplebar{gap:6px}
+ .recordInfo p{line-height:1.7}
+}
+@media(max-width:360px){.recordLinks{gap:10px}.recordLinks .goReplay{padding-inline:8px}}
+
+</style></head><body class="loading"><div class="barwrap">
+<header><div class="wrap row topbar">
+<a class="brand" href="./" id="brand">
+<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5b4bc3"/><g transform="rotate(39 18 18)" stroke="#fff" stroke-width="1.55" fill="none" stroke-linejoin="round"><path d="M13 22 8.5 8l5 1.5L18 6l4.5 3.5 5-1.5L23 22zM13.5 9.5l3 12.5M22.5 9.5l-3 12.5"/><path d="M13.7 24h8.6a4.3 4.3 0 0 1-8.6 0" fill="white"/></g></svg>
+<h1>双打复盘</h1></a>
+<nav class="mode" aria-label="浏览方式"><a id="games" href="#games">按场次</a><a id="find" href="#find">按人和标签</a><a href="players.html" id="bio">个人总结</a><a id="rankNav">四人排行</a></nav>
+<div class="flex"><a class="catalog" href="tags.html" target="_blank" rel="noopener">标签总览 ↗</a></div>
+</div></header></div>
+<div class="wrap">
+<div class="dayBar"><a id="archive" href="./">记录列表</a><span class="selectBox"><select id="datePick" aria-label="选择打球记录"></select><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="selectBox"><select id="periodPick" aria-label="选择时间范围"><option value="1">本次</option><option value="3">最近 3 次</option><option value="5">最近 5 次</option><option value="all">截至本次</option></select><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><section id="study" class="surface" hidden><h2>重点回合 <small>对照看</small></h2>
+<div id="caseList" role="group" aria-label="复盘样例"></div></section>
+<div class="byGame" id="byGame"><nav id="tabs" class="tabs" aria-label="选择场次"></nav></div>
+<div id="scope" hidden></div>
+<div id="byFilter" class="surface" hidden>
+<div class="finderline"><strong>整球</strong><div class="grouping" id="roundGroups"></div></div>
+<div class="choicePanel" id="roundChoices" hidden></div>
+<div class="finderline" id="whoRow"><strong>球员</strong><div id="filters" class="segment" role="group" aria-label="按人筛选"></div>
+<span class="selectBox"><select id="kind" aria-label="球员参与方式"><option value="A">全部回合</option><option value="P">参与出拍</option><option value="H">明确出拍</option><option value="E">可能出拍</option><option value="N">无球为主</option><option value="Q">触球待核</option></select><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</div>
+<div class="finderline"><strong>个人</strong><div class="grouping" id="groups"></div></div>
+<div class="choicePanel" id="choices" hidden></div>
+<div class="finderline" id="applied"><strong>已选</strong><div id="chosenTags" class="grouping"></div><button id="clearTags" type="button">清空标签</button></div>
+</div>
+<section id="empty" class="surface empty" hidden><p>没有符合这些条件的回合。可以去掉一个标签或切换参与方式。</p><button id="showAll">查看全部</button></section>
+<section class="directory surface" id="directory"><div class="row"><h2 id="seg"></h2></div>
+<div class="grid" id="grid" aria-label="选择回合"></div></section>
+<details id="filterResults" class="surface" open hidden>
+<summary><b id="filteredLabel" role="status">匹配回合</b><small id="currentMatch"></small><span class="collapseLabel"><span>收起</span><span>展开</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+<div id="results" aria-label="按场次选择匹配回合"></div></details>
+<main id="main">
+<div class="playColumn">
+<section class="player surface" id="frame">
+<div class="head row"><div class="flex"><b id="no"></b><h2 id="title"></h2><span id="type" class="chip"></span></div><a id="save" download>存 GIF ↓</a></div>
+<div class="media"><video id="video" muted playsinline preload="metadata" aria-label="本回合高清循环回放"></video><p id="err" hidden></p></div>
+<div class="controls row">
+<div class="switch"><button id="play">暂停</button><button id="home">重播</button>
+<span class="selectBox"><select id="speed" aria-label="播放速度"><option value="1" selected>原速</option><option value="0.75">慢放 0.75×</option><option value="0.5">慢放 0.5×</option><option value="0.25">慢放 0.25×</option></select><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<button type="button" id="sound" aria-label="回放原声" aria-pressed="false" title="开启原声" hidden>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.2 9.2 0 0 1 0 13"/><path class="quiet" d="m16 9.5 5 5m0-5-5 5"/></svg>
+</button>
+<button id="full">全屏</button></div>
+<div class="flex"><a class="wide" id="raw" target="_blank" rel="noopener">打开 GIF ↗</a><label><input id="auto" type="checkbox">连播</label></div></div>
+</section>
+<div class="row navline"><button id="prev">← 上一球</button><small id="position"></small><button class="forward" id="next">下一球 →</button></div>
+</div>
+<aside class="surface" id="coaching" hidden aria-live="polite">
+<div class="row"><h2 id="caseTitle"></h2><a id="caseOriginal" class="catalog">看整球 →</a></div>
+<section><h3>准备动作</h3><p id="setup"></p><h3>回球质量</h3><p id="effect"></p></section>
+<section class="try"><h3>推荐落点</h3><p id="targetArea"></p><h3>技术选择</h3><p id="technique"></p></section>
+</aside>
+<aside class="surface" id="normal">
+<section class="summary" aria-labelledby="roundTitle">
+<div class="row"><h2 id="roundTitle">整球评价</h2><a id="serveReview" hidden></a></div>
+<dl id="whole" aria-label="回合信息"></dl>
+</section>
+
+<section class="evaluation" aria-labelledby="personalTitle">
+<h2 id="personalTitle">个人评价</h2>
+<div class="people" id="people" role="group" aria-label="选择球员查看个人表现"></div>
+<div id="assessment" aria-live="polite">
+<section id="advice" aria-label="本球改进意见" hidden></section>
+<details id="pointDetails" open>
+<summary id="pointToggle" hidden style="cursor:pointer;color:var(--accent);font-size:14px">查看详细分析</summary>
+<div style="display:grid;gap:10px">
+<div id="adviceFields" style="display:grid;gap:7px;margin-top:7px" hidden></div>
+<div class="judgment praise" hidden><h3>做得好</h3><div id="good"></div></div>
+<div class="judgment improve" hidden><h3>待改进</h3><div id="bad"></div></div>
+<div id="mine" aria-label="按拍点评"></div>
+</div></details>
+</div>
+<div class="more"><a id="fullBio" class="catalog" href="players.html">个人总结 →</a></div>
+</section></aside>
+</main>
+<footer class="foot row"><span id="bottomDate"></span></footer>
+</div>
+<script>'use strict';
+const originalDay="";
+function entries(items){
+ const seen=new Set(items.map(x=>x.id));
+ return items.filter(x=>!x.id.endsWith('-preview')||!seen.has(x.id.slice(0,-8))).map(s=>{
+   const name=s.id.replace(/-preview$/,'');
+   return s.id===name?s:{...s,sourceId:s.id,id:name,title:s.title.split(' · ')[0]};
+ });
+}
+async function jsonFile(path){
+ const res=await fetch(path,{cache:'no-store'});
+ if(res.status===403){location.reload();throw Error('访问码已过期')}
+ if(!res.ok)throw Error('无法读取记录');
+ return res.json()
+}
+const fmtDate=s=>s.split('-').map(Number).join('.');
+function adapt(sessions,book){
+ // Filter only structured tags in the fetched page model. Keep historical notes intact.
+ const retired=new Set(["下压有效", "中路漏球", "主动抢攻", "主动让位", "互相让球", "冒高", "击球点靠后", "到位", "前后调动", "前后转左右", "前后轮转", "前后进攻", "前封后攻", "劈吊", "动作紧凑", "协防到位", "压反手", "原因待核", "及时补位", "及时转防", "发接发争夺", "发球违例", "变线有效", "启动及时", "启动慢", "回位及时", "回位慢", "回球过浅", "回球选择不当", "多拍拉吊", "失去平衡", "守转攻", "封堵到位", "左右换位", "左右调动", "左右转前后", "左右防守", "平抽挡", "引拍过大", "打完停顿", "抢球", "拍头下垂", "提前举拍", "搓球", "收拍及时", "收拍慢", "攻转守", "攻防判断偏晚", "攻防对抗", "攻防转换", "无球准备", "架拍偏晚", "步法凌乱", "盲目进攻", "移动到位", "站位合理", "站位过前", "站位过后", "站位重叠", "线路单一", "网前争夺", "落地稳定", "衔接偏慢", "补位不及时", "贴网", "身前击球", "进攻", "连续进攻", "迫使对方失误", "退防偏晚", "选择合理", "重心控制好", "重心过低", "防守", "高点击球"]);
+ const keep=t=>!retired.has(t);
+ for(const s of sessions){
+  for(const p of Object.values(s.profiles||{}))for(const key of ['good','risk']){
+   if(p.focus?.[key])p.focus[key]=p.focus[key].filter(keep);
+  }
+  for(const examples of Object.values(s.examples||{}))for(const t of Object.keys(examples))if(!keep(t))delete examples[t];
+  for(const g of s.games)for(const r of g.rallies){
+   r.tags=r.tags.filter(keep);
+   r.teamTags=r.teamTags.map(ts=>ts.filter(keep));
+   for(const e of r.events){
+    if(!keep(e.tech))e.tech='技术待核';
+    e.path=e.path.filter(keep);
+   }
+   for(const p of Object.values(r.people)){
+    for(const key of ['tags','plus','minus'])p[key]=p[key].filter(keep);
+    for(const b of p.byShot)for(const [tone,c]of Object.entries(b.cues||{})){
+     if(c.evidence)c.evidence=c.evidence.filter(keep);
+     if(!keep(c.label)){
+      const label=c.evidence?.find(t=>p.tags.includes(t)&&book.tags[t]?.[2]===tone);
+      if(label)b.cues[tone]={label,evidence:c.evidence};
+      else delete b.cues[tone];
+     }
+    }
+   }
+  }
+ }
+ const multiple=sessions.length>1,rows=[],clips=[],ids=[],players=[],winners={'结果待核':'待核'};
+ const data={...book,rows,clips,ids,players,winners};
+ for(const s of sessions)for(const [pid,name] of Object.entries(s.players))if(!ids.includes(pid)){
+  ids.push(pid);players.push(name)
+ }
+ const first=sessions[0];data.lookup=Object.fromEntries(ids.map((id,i)=>[id,players[i]]));
+ data.profiles=multiple?null:ids.map(id=>first.profiles?.[id]);
+ data.cases=multiple?[]:first.cases||[];
+ data.examples=multiple?{}:first.examples||{};
+ for(const s of sessions){
+  const media=path=>path.includes('/')?path:'media/'+s.id+'/'+path;
+  const prefix=multiple?s.id+'--':'';
+  for(const [index,g]of s.games.entries()){
+   const n=clips.length+1,teams=g.teams.map(a=>a.map(id=>ids.indexOf(id)));
+   const label=(multiple?fmtDate(s.date)+' · '+s.title+' · ':'')+'第 '+(g.number||index+1)+' 场';
+   const result=teams.map(a=>{
+    const pair=[...a].sort((x,y)=>x-y).map(i=>players[i]),tag=pair.join(' / ')+' 得分';
+    winners[tag]=pair.join(' / ');book.tags[tag]=['rally','回合结果','','该组合在本回合得分。'];return tag
+   });
+   const clip={n,number:g.number||index+1,label,count:g.rallies.length,names:ids.map(id=>g.looks?.[id]||''),src:media(g.video),seats:teams.flat()};
+   clips.push(clip);
+   for(const row of g.rallies){
+    const p=row.people,events=row.events;
+    const win=result[row.winner]||'结果待核';
+    const num=(multiple?fmtDate(s.date)+' '+s.title+' · ':'')+(g.number||index+1)+'·'+String(row.no).padStart(2,'0');
+    const r={...row,num,j:row.no,id:prefix+row.id,n,number:clip.number,teams,video:clip.src,hasAudio:g.hasAudio===true,gifOnDemand:g.gifOnDemand===true,src:g.gifOnDemand?null:media(row.gif),gameLabel:label,
+     labels:{events,rally:[...row.tags,row.finish,win],actions:ids.map(id=>p[id]?.tags||[]),teams:row.teamTags},
+     people:ids.map(id=>p[id]||{state:'absent'}),
+     scopeKey:multiple?String(rows.length+1).padStart(6,'0'):row.scopeKey||String(n)+String(row.no).padStart(2,'0')};
+    for(const field of ['serveReview','serveConflict'])if(r[field])r[field]={...r[field],id:prefix+r[field].id};
+    rows.push(r)
+   }
+  }
+ }
+ book.cat.rally['回合结果']=Object.keys(winners).reverse();
+ return data
+}
+async function launch(){
+ const params=new URLSearchParams(location.search);
+ const [initial,book]=await Promise.all([jsonFile('library.json'),jsonFile('dictionary.json')]);
+ const index=entries(initial);
+ const day=params.get('day')||'';
+ if(day.endsWith('-preview')){
+  params.set('day',day.slice(0,-8));history.replaceState(history.state,'',location.pathname+'?'+params+location.hash);
+ }
+ const sid=params.get('day')||(location.hash&&index.some(x=>x.id===originalDay)?originalDay:index[0]?.id);
+ const entry=index.find(d=>d.id===sid);
+ if(!entry)throw Error('找不到这次打球记录');
+ const range=params.get('range')||'1';
+ const slice=index.slice(index.indexOf(entry));
+ const requested=range==='all'?slice:slice.slice(0,['3','5'].includes(range)?Number(range):1);
+ const records=await Promise.all(requested.map(e=>jsonFile('data/'+(e.sourceId||e.id)+'.json')));
+ const data=adapt(records,book);
+ const suffix='?day='+sid+(range==='1'?'':'&range='+range);
+ const mainLink='review.html'+suffix,profileLink='players.html'+suffix;
+ const el0=id=>document.getElementById(id);
+ const page=location.pathname.endsWith('players.html')?'players.html':'review.html';
+ const home=el0('archive');
+ home.textContent='‹ 记录列表';home.href='./';
+ const choice=el0('datePick');
+ for(const x of index)choice.add(new Option(fmtDate(x.date)+' · '+x.title,x.id));
+ choice.value=sid;
+ choice.onchange=()=>{location.href=page+'?day='+choice.value+(location.hash.startsWith('#rank')?'#rank':'')};
+ const time=el0('periodPick');
+ time.value=range;time.parentElement.hidden=slice.length<2;
+ time.onchange=()=>{const key=location.hash.split('?')[0];location.href=page+'?day='+sid+'&range='+time.value+(page==='players.html'?key:'#find')};
+ el0('brand').href='./';el0('bio').href=profileLink;
+ el0('rankNav').href=profileLink+'#rank';
+ for(const a of document.querySelectorAll('a[href="tags.html"]'))a.href='tags.html?day='+sid;
+ if(el0('download')){
+  el0('download').hidden=records.length>1||sid!==originalDay;
+  el0('bottomDate').textContent=records.length===1?fmtDate(entry.date)+' · '+entry.title:records.length+' 次打球记录'
+ }
+ document.title=fmtDate(entry.date)+' · '+(page==='players.html'?'个人总结':'双打复盘');
+ if(requested.some(x=>x.sourceId)){
+  const status=document.createElement('small');status.textContent='复核中，排行随修订更新';status.style.color='#76511a';home.parentElement.append(status)
+ }
+ document.body.classList.remove('loading');
+ init(data,mainLink,profileLink,records.length>1,entry);
+ let version=JSON.stringify(index),busy=false;
+ async function refresh(){
+  if(document.hidden||busy)return;
+  busy=true;
+  try{
+   const changed=entries(await jsonFile('library.json'));
+   if(JSON.stringify(changed)===version)return;
+   if(requested.some(a=>changed.find(b=>b.id===a.id)?.revision!==a.revision||changed.find(b=>b.id===a.id)?.sourceId!==a.sourceId)){
+    location.reload();return
+   }
+   const selected=changed.findIndex(a=>a.id===sid);
+   if(selected>=0){
+    const past=changed.slice(selected);
+    const now=range==='all'?past:past.slice(0,['3','5'].includes(range)?Number(range):1);
+    if(now.map(a=>a.id).join()!==requested.map(a=>a.id).join()){location.reload();return}
+    choice.replaceChildren(...changed.map(x=>new Option(fmtDate(x.date)+' · '+x.title,x.id)));
+    choice.value=sid;time.parentElement.hidden=past.length<2;
+    version=JSON.stringify(changed)
+   }
+  }catch(e){/* Retry if Wi-Fi is temporarily unavailable. */}
+  finally{busy=false}
+ }
+ setInterval(refresh,15000);
+ document.addEventListener('visibilitychange',refresh);
+ window.addEventListener('pageshow',refresh)
+}
+launch().catch(e=>{
+ document.body.classList.remove('loading');
+ const title=document.createElement('h2'),link=document.createElement('a');
+ title.textContent=e.message;link.textContent='返回记录列表';link.href='./';
+ const section=document.createElement('section');section.className='wrap loadProblem';section.append(title,link);document.body.replaceChildren(section);console.error(e)
+});
+
+function init(data,mainLink,profileLink,multiple,entry){
+const el=id=>document.getElementById(id),rows=data.rows,C=data.clips,names=data.players,states=data.states;
+const node=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x};
+const button=(txt,fn,cls='')=>{let b=node('button',cls,txt);b.onclick=fn;return b};
+const anchor=(txt,href,cls='')=>{let a=node('a',cls,txt);a.href=href;return a};
+const mark=(x,on)=>{x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))};
+const uniq=a=>[...new Set(a)],codes=data.ids,mapName=data.lookup,colors=names.map((_,i)=>['violet','blue','rose','teal'][i%4]);
+const personLink=p=>profileLink+'#'+codes[p];
+const sideOf=(r,p)=>r.teams.findIndex(m=>m.includes(p));
+const isIn=(r,p)=>r.people[p]?.state!=='absent';
+const rankTitle=names.length===4?'四人排行':'球员排行';
+el('rankNav').textContent=rankTitle;
+const types={role:'参与角色',stroke:'击球技术',path:'球路',effect:'下一拍效果',outcome:'得失分',rally:'回合'};
+const tone=t=>data.tags[t]?.[2]||'';
+
+const families=JSON.parse(JSON.stringify(data.cat));
+families.role['开局'].push('相持');
+families.stroke['技术待细分'].push('技术待核');
+families.path['深浅'].push('球路待核');
+families.rally['待核项']=['触球待核','击球人待核','区域待核'];
+const roundTerms=new Set(Object.values(families.rally).flat());
+// The picker, player summaries and leaderboard share one personal catalog.
+// An identical rally label (e.g. 出界) must never grant a player credit.
+const personalTypes=Object.fromEntries(Object.entries(types).filter(([key])=>key!=='rally'));
+const personalCatalog=new Map();
+for(const key of Object.keys(personalTypes)){
+ for(const [group,tags] of Object.entries(families[key])){
+  for(const tag of tags)personalCatalog.set(tag,{key,group});
+ }
+}
+const personalTerms=new Set(personalCatalog.keys());
+const participation={H:'明确出拍',E:'可能出拍',N:'无球为主',Q:'触球待核'};
+const buckets=['1–3 拍','4–7 拍','8 拍以上'];
+const bucket=k=>buckets[k<=3?0:k<8?1:2];
+const shotTerms=new Set(['发球','接发球','第三拍','相持','技术待核','球路待核',...Object.keys(data.tags).filter(t=>['stroke','path','effect'].includes(data.tags[t][0]))]);
+function shotTags(e){
+ const a=[e.tech,...e.path];
+ if(e.role!=='拍序待核')a.unshift(e.role);
+ if(e.effect)a.push(e.effect);
+
+ if(e.tech==='挡杀')a.push('接杀');
+ if(e.tech==='点杀')a.push('杀球');
+ if(e.tech==='偷后场')a.push('发后场');
+ return uniq(a)
+}
+for(const r of rows){
+ const d=r.labels, ev=d.events;
+ const count=ev.filter(e=>!e.q||e.likelyTouch===true).length;
+ r.range=bucket(count);
+ r.shot=(ev.some(e=>e.q)?'约 ':'')+count+' 拍';
+ r.global=[...d.rally,r.range];
+ if(ev.some(e=>e.q))r.global.push('触球待核');
+ if(ev.some(e=>!codes.includes(e.who)))r.global.push('击球人待核');
+ if(ev.some(e=>e.area==='区域待核'))r.global.push('区域待核');
+ r.shared=uniq(r.global);
+ for(const e of ev)e.terms=shotTags(e);
+ for(let i=0;i<names.length;i++){
+  const person=r.people[i];
+  person.spot=ev.filter(e=>e.who===codes[i]);
+  person.fixed=person.spot.filter(e=>!e.q);
+  person.labels=uniq([...d.actions[i],...person.fixed.flatMap(e=>e.terms)]);
+
+ }
+}
+function belongs(r,t,p,prob=false){
+ if(p>=0&&Object.values(participation).includes(t))return participation[r.people[p].state]===t;
+ if(p<0&&t!=='触球待核'&&Object.values(participation).includes(t))return r.people.some(a=>participation[a.state]===t);
+ if(p>=0&&r.people[p].labels.includes(t))return true;
+ if(p<0&&r.people.some(a=>a.labels.includes(t)))return true;
+ if(shotTerms.has(t))return r.labels.events.some(e=>(p<0||e.who===codes[p])&&(!e.q||prob)&&e.terms.includes(t));
+ return !personalTerms.has(t)&&r.global.includes(t)
+}
+function testTags(r,p,fields,prob=false){
+ if(p>=0&&!isIn(r,p))return false;
+ if(p<0)return r.people.some((_,i)=>testTags(r,i,fields,prob));
+ const shots=fields.filter(t=>shotTerms.has(t));
+ if(!fields.every(t=>shotTerms.has(t)||belongs(r,t,p,prob)))return false;
+ return !shots.length||r.people[p].spot.some(e=>(!e.q||prob)&&shots.every(t=>e.terms.includes(t)))
+}
+function personalMatch(r,p,fields,prob=false){
+ return (p<0||isIn(r,p))&&(!fields.length||testTags(r,p,fields,prob))
+}
+const rowKey=r=>r.scopeKey||String(r.n)+String(r.j).padStart(2,'0');
+function scopeRows(scope){
+ if(!scope)return rows;
+ const keys=new Set(scope.startsWith('~')?scope.slice(1).split(','):(scope.match(/\d{3}/g)||[]));
+ return rows.filter(r=>keys.has(rowKey(r)))
+}
+let scope='',scopeLabel='';
+function saveScope(u){
+ if(scope){u.set('s',scope);u.set('from',scopeLabel)}
+ return u
+}
+function showScope(resetScope){
+ const box=el('scope');box.hidden=!scope;box.replaceChildren();
+ if(scope)box.append(node('span','','已限定 '+scopeRows(scope).length+' 个回合　'+scopeLabel),button('取消限定 ×',resetScope))
+}
+const filtersURL=(p,t=[],n='',id='')=>{
+ const u=new URLSearchParams();
+ if(p>=0)u.set('p',codes[p]);if(t.length)u.set('t',t.join(','));
+ if(n)u.set('n',n);if(id)u.set('id',id);
+ return mainLink+'#find?'+saveScope(u).toString()
+};
+const about=(p,kind)=>kind==='role'?'参与角色':kind==='stroke'?'击球技术':types[kind];
+const refTag=t=>data.tags[t]?.[3]||t;
+function colorTag(t){return 'pill '+tone(t)}
+function pill(t,fn,shared=false){
+ const cls=shared?'pill':colorTag(t);
+ const x=fn?button(t,fn,cls):node('span',cls,t);
+ x.title=shared&&t==='出界'?'球首次落在有效区域外。末次触球不清时只记整球。':refTag(t);
+ return x
+}
+function visibleTags(a){return uniq(a).filter(t=>!['结果待核','结束待核'].includes(t))}
+
+
+const V=el('video'),url=path=>path;
+let person=0,who=-1,chosen=rows[0],list=rows,slow=false,fileNo=0,ticket=0,ready=false;
+let mode='games',selected=[],shared=[],family='',tagCount=()=>0;
+const tabs=C.map(c=>{
+ const x=node('button');x.append(node('span','',c.label),node('small','',c.count+' 球'));el('tabs').append(x);
+ x.onclick=()=>jump(list.find(r=>r.n===c.n));return x
+});
+function errorText(msg=''){el('err').textContent=msg;el('err').hidden=!msg}
+function writeHash(){
+ if(!chosen)return;
+ if(mode==='study'){
+  const hash='#study?id='+chosen.id;
+  if(location.hash!==hash)history.replaceState(null,'',hash);
+  return
+ }
+ const params=new URLSearchParams();
+ saveScope(params);
+ if(who>=0)params.set('p',codes[who]);
+ if(selected.length)params.set('t',selected.join(','));
+ if(el('kind').value!=='A')params.set('k',el('kind').value);
+ if(shared.length)params.set('g',shared.join(','));
+ if(person!==Math.max(0,who))params.set('look',codes[person]);
+ if(mode==='find')params.set('id',chosen.id);
+ const hash=(mode==='find'?'#find':'#'+chosen.id+(slow?'-slow':''))+(String(params)?'?'+params:'');
+ try{if(location.hash!==hash)history.replaceState(null,'',hash)}catch(e){}
+}
+const sound=el('sound'),soundKey='badminton.replay.sound';
+let wantsAudio=false;
+try{wantsAudio=localStorage.getItem(soundKey)==='on'}catch{}
+function showSound(){
+ sound.hidden=chosen?.hasAudio!==true;
+ sound.setAttribute('aria-pressed',String(!V.muted&&!sound.hidden));
+ sound.title=V.muted?'开启原声':'静音'
+}
+V.onvolumechange=showSound;
+sound.onclick=()=>{
+ if(!chosen?.hasAudio)return;
+ const playing=!V.paused;
+ wantsAudio=V.muted;
+ V.muted=!wantsAudio;
+ try{localStorage.setItem(soundKey,wantsAudio?'on':'off')}catch{}
+ showSound();
+ if(playing&&V.paused)run()
+};
+function currentTime(){
+ el('play').textContent=V.paused?'播放':'暂停'
+}
+function move(t){
+ V.currentTime=Math.min(chosen.end-.025,Math.max(chosen.start,t));currentTime()
+}
+function run(){
+ V.playbackRate=Number(el('speed').value)||1;
+ const id=ticket;
+ V.play().catch(err=>{
+  if(id!==ticket)return;
+  // If audible autoplay is blocked, keep the saved preference for the next gesture.
+  if(err.name==='NotAllowedError'&&!V.muted){
+   V.muted=true;showSound();
+   V.play().catch(()=>{if(id===ticket)currentTime()})
+  }else currentTime()
+ })
+}
+// Export frames from the already authorized player. No second video or remote service.
+function rallyEncoder(w,h){
+ const parts=[],map=new Int16Array(32768).fill(-1),palette=new Uint8Array(768);
+ const word=n=>[n&255,n>>8],bytes=(...v)=>parts.push(Uint8Array.from(v));
+ const pixels=new Uint8Array(w*h),keys=new Uint16Array(w*h);
+ const table=new Int32Array(4096*256);
+ let initialized=false,delay=null,frames=0,total=0;
+ function colors(){
+  // Median-cut the first frame, retaining neutral shades for lines and the shuttle.
+  const hist=new Uint32Array(32768);
+  for(const key of keys)hist[key]++;
+  const bins=[];
+  for(let i=0;i<hist.length;i++)if(hist[i])bins.push(i);
+  let used=0;
+  function split(a,levels){
+   let count=0,lo=[31,31,31],hi=[0,0,0],sum=[0,0,0];
+   for(const k of a){
+    const n=hist[k];count+=n;
+    for(let c=0;c<3;c++){
+     const v=(k>>(10-5*c))&31;
+     lo[c]=Math.min(lo[c],v);hi[c]=Math.max(hi[c],v);sum[c]+=n*v
+    }
+   }
+   if(a.length<2||!levels){
+    for(let c=0;c<3;c++)palette[used*3+c]=Math.round(8*sum[c]/count+3.5);
+    used++;return
+   }
+   const span=hi.map((v,i)=>v-lo[i]),s=10-5*span.indexOf(Math.max(...span));
+   a.sort((x,y)=>((x>>s)&31)-((y>>s)&31));
+   let at=0;
+   for(let n=0;at<a.length-1&&n<count/2;)n+=hist[a[at++]];
+   split(a.slice(0,at),levels-1);split(a.slice(at),levels-1)
+  }
+  split(bins,7);
+  for(let i=0;i<16;i++)palette.fill(17*i,3*used,3*(used+1)),used++;
+  // Include colors outside the first frame for moving players.
+  for(let r=0;r<4;r++)for(let g=0;g<7;g++)for(let b=0;b<4;b++)
+   palette.set([85*r,Math.round(g*42.5),85*b],3*used++);
+  bytes(71,73,70,56,57,97,...word(w),...word(h),247,0,0);
+  parts.push(palette);
+  bytes(33,255,11,78,69,84,83,67,65,80,69,50,46,48,3,1,0,0,0);
+  initialized=true
+ }
+ function nearest(k){
+  const r=(k>>10)*8+4,g=((k>>5)&31)*8+4,b=(k&31)*8+4;
+  let best=Infinity,idx=0;
+  for(let i=0;i<768;i+=3){
+   const dist=2*(r-palette[i])**2+3*(g-palette[i+1])**2+(b-palette[i+2])**2;
+   if(dist<best){best=dist;idx=i/3}
+  }
+  return map[k]=idx
+ }
+ function compress(){
+  const buf=new Uint8Array(pixels.length*2+16);
+  let width=9,next=258,bits=0,count=0,pos=0;
+  function emit(code){
+   bits|=code<<count;count+=width;
+   while(count>=8){buf[pos++]=bits&255;bits>>>=8;count-=8}
+   if(next===(1<<width)&&width<12)width++
+  }
+  table.fill(0);emit(256);
+  let prefix=pixels[0];
+  for(let i=1;i<pixels.length;i++){
+   const value=pixels[i],slot=(prefix<<8)|value;
+   if(table[slot]){prefix=table[slot];continue}
+   emit(prefix);
+   if(next<4096)table[slot]=next++;
+   else{emit(256);table.fill(0);next=258;width=9}
+   prefix=value
+  }
+  emit(prefix);emit(257);
+  if(count)buf[pos++]=bits&255;
+  const result=new Uint8Array(pos+Math.ceil(pos/255)+1);
+  let off=0;
+  for(let i=0;i<pos;i+=255){
+   const n=Math.min(pos-i,255);
+   result[off++]=n;result.set(buf.subarray(i,i+n),off);off+=n
+  }
+  return result
+ }
+ function time(t){
+  if(!delay)return;
+  const ticks=Math.max(2,Math.round(t*100)-total);
+  delay.set(word(ticks));total+=ticks
+ }
+ return {
+  add(rgba,t){
+   time(t);
+   for(let i=0,j=0;i<keys.length;i++,j+=4)keys[i]=((rgba[j]>>3)<<10)|((rgba[j+1]>>3)<<5)|(rgba[j+2]>>3);
+   if(!initialized)colors();
+   for(let i=0;i<keys.length;i++){
+    const k=keys[i];pixels[i]=map[k]<0?nearest(k):map[k]
+   }
+   bytes(33,249,4,4);delay=new Uint8Array(2);parts.push(delay);
+   bytes(0,0,44,0,0,0,0,...word(w),...word(h),0,8);
+   parts.push(compress());frames++
+  },
+  finish(duration){
+   if(frames<2)throw Error('视频未就绪');
+   time(duration);bytes(59);
+   return new Blob(parts,{type:'image/gif'})
+  }
+ }
+}
+let gifJob=null,gifURL='';
+function resetGif(label='存 GIF ↓'){
+ gifJob=null;
+ if(gifURL){URL.revokeObjectURL(gifURL);gifURL=''}
+ const save=el('save'),raw=el('raw');
+ save.textContent=label;save.href='#';save.removeAttribute('download');
+ raw.hidden=true;raw.style.display='none';raw.removeAttribute('href')
+}
+function offerGif(link){
+ const raw=el('raw'),save=el('save');
+ raw.hidden=false;raw.style.display=gifURL?'inline-block':'';raw.href=save.href=link;
+ save.download='第'+chosen.number+'场-第'+chosen.j+'回合.gif';
+ save.textContent='存 GIF ↓'
+}
+function bindGif(r){
+ resetGif();
+ const save=el('save');
+ save.onclick=null;
+ if(!r.gifOnDemand){offerGif(url(r.src));return}
+ save.onclick=e=>{
+  if(gifURL)return;
+  e.preventDefault();
+  if(gifJob){resetGif();return}
+  if(!ready||!V.videoWidth||V.error){save.textContent='播放后重试';return}
+  try{
+   const c=document.createElement('canvas');
+   const w=c.width=Math.min(480,V.videoWidth),h=c.height=Math.max(1,Math.round(w*V.videoHeight/V.videoWidth));
+   const ctx=c.getContext('2d',{willReadFrequently:true});
+   if(!ctx)throw Error('canvas');
+   gifJob={ctx,w,h,encoder:rallyEncoder(w,h),next:0,last:-1};
+   save.textContent='取消 0%';
+   move(chosen.start);run()
+  }catch{resetGif('重试 GIF')}
+ }
+}
+function captureGif(){
+ if(!gifJob||V.readyState<2)return;
+ const t=V.currentTime-chosen.start;
+ if(t<gifJob.next||V.currentTime>=chosen.end)return;
+ try{
+  const job=gifJob;
+  if(job.last<0?t>.45:t-job.last>.55)throw Error('播放中断');
+  const {ctx,w,h}=job;
+  ctx.drawImage(V,0,0,w,h);
+  job.encoder.add(ctx.getImageData(0,0,w,h).data,t);
+  job.last=t;job.next=(Math.floor(10*t)+1)/10;
+  el('save').textContent='取消 '+Math.floor(100*t/(chosen.end-chosen.start))+'%'
+ }catch{resetGif('重试 GIF')}
+}
+function finishGif(){
+ if(!gifJob)return;
+ try{
+  const len=chosen.end-chosen.start;
+  if(len-gifJob.last>.55)throw Error('播放中断');
+  gifURL=URL.createObjectURL(gifJob.encoder.finish(len));gifJob=null;
+  offerGif(gifURL);el('save').click();el('save').textContent='保存 GIF ↓'
+ }catch{resetGif('重试 GIF')}
+}
+
+function startMedia(seekTo=chosen.start){
+ if(gifJob)resetGif();
+ const id=++ticket;
+ V.pause();ready=false;
+ V.muted=!(chosen.hasAudio&&wantsAudio);showSound();
+ V.style.visibility='hidden';errorText('正在载入回放…');
+ writeHash();currentTime();
+ const begin=()=>{
+  if(ticket!==id||!list.length)return;
+
+  ready=true;move(seekTo);
+  if(!V.seeking&&V.readyState>=2)reveal();
+  run()
+ };
+ V.onerror=()=>{if(ticket===id){
+  ready=false;fileNo=0;V.style.visibility='hidden';
+  if(gifJob)resetGif();
+  errorText(chosen.gifOnDemand?'视频加载失败。点「重播」重试。':'视频加载失败。点「重播」重试，或打开本回合 GIF。')
+ }};
+ if(fileNo===chosen.n&&V.readyState>=1&&!V.error)begin();
+ else{
+  fileNo=chosen.n;V.onloadedmetadata=begin;
+  V.src=url(chosen.video);V.load()
+ }
+}
+function reveal(){
+ if(ready&&V.readyState>=2&&!V.seeking&&V.currentTime>=chosen.start-.08&&V.currentTime<=chosen.end+.08){
+  V.style.visibility='visible';errorText();currentTime()
+ }
+}
+function atEnd(){
+ if(!ready||V.seeking)return;
+ if(gifJob){finishGif();move(chosen.start);if(V.paused)run();return}
+ if(el('auto').checked){
+  const next=list[list.indexOf(chosen)+1];if(next){jump(next);return}
+  el('auto').checked=false;V.pause();move(chosen.end-.04);return
+ }
+ move(chosen.start);if(V.paused)run()
+}
+function loop(){
+ if(ready&&!V.paused&&!V.seeking){
+  if(gifJob)captureGif();
+  if(V.currentTime>=chosen.end-.012)atEnd();
+  else if(V.currentTime<chosen.start-.1)move(chosen.start);
+  currentTime()
+ }
+ requestAnimationFrame(loop)
+}
+requestAnimationFrame(loop);
+V.onended=atEnd;V.onpause=V.onplay=currentTime;
+V.onseeked=V.onloadeddata=V.onplaying=reveal;
+V.ontimeupdate=()=>{if(ready&&!V.paused&&!V.seeking&&V.currentTime>=chosen.end)atEnd()};
+function setSpeed(rate){
+ slow=rate<1;el('speed').value=String(rate);
+ V.playbackRate=rate;writeHash()
+}
+el('speed').onchange=()=>setSpeed(Number(el('speed').value));
+function playPause(){if(!ready)return;if(V.paused){if(V.currentTime>=chosen.end-.05)move(chosen.start);run()}else V.pause();currentTime()}
+el('home').onclick=()=>startMedia();el('play').onclick=V.onclick=playPause;
+const frame=el('frame');
+el('full').onclick=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(frame.requestFullscreen)await frame.requestFullscreen();
+  else if(V.webkitEnterFullscreen)V.webkitEnterFullscreen();
+  else if(frame.webkitRequestFullscreen)frame.webkitRequestFullscreen()
+ }catch(e){if(V.webkitEnterFullscreen)V.webkitEnterFullscreen()}
+};
+document.addEventListener('fullscreenchange',()=>{el('full').textContent=document.fullscreenElement?'退出全屏':'全屏'});
+
+
+const cases=data.cases;
+const studyList=cases.map(([num])=>rows.find(r=>r.num===num));
+const caseLinks=cases.map(([num,,name],i)=>{
+ const b=button(num+'　'+name,()=>jump(studyList[i]));
+ el('caseList').append(b);return b
+});
+function displayCase(i){
+ const [,code,,title,...lines]=cases[i];
+ person=codes.indexOf(code);
+ caseLinks.forEach((b,k)=>mark(b,i===k));
+ el('caseTitle').textContent=title;
+ el('caseOriginal').href='#'+chosen.id+'-slow?look='+code;
+ for(const [k,label] of ['setup','effect','targetArea','technique'].entries())el(label).textContent=lines[k];
+}
+
+if(multiple)document.body.classList.add('manyDates');
+const selectors=['全部',...names].map((name,i)=>{
+ const b=button(name,()=>{
+  who=i-1;person=Math.max(0,who);if(who<0)el('kind').value='A';
+  filter()
+ });el('filters').append(b);return b
+});
+const people=names.map((name,p)=>{
+ const btn=button('',()=>{person=p;showNotes(chosen);writeHash()});
+ btn.textContent=name;el('people').append(btn);return btn
+});
+function setMode(next){
+ mode=next;
+ el('normal').hidden=mode==='study';
+ el('study').hidden=el('coaching').hidden=mode!=='study';
+ el('byGame').hidden=mode!=='games';el('byFilter').hidden=mode!=='find';
+ for(const id of ['games','find'])el(id).classList.toggle('here',id===mode)
+}
+el('games').href=mainLink;el('find').href=mainLink+'#find';
+el('games').onclick=e=>{e.preventDefault();setMode('games');reset(chosen)};
+
+el('find').onclick=e=>{e.preventDefault();if(mode==='find')return;setMode('find');filter(chosen)};
+const categoryNames={rally:'回合标签',...personalTypes};
+const isRound=id=>id==='rally';
+const familiesBtns=Object.entries(categoryNames).map(([id,name])=>{
+ const btn=button(name,()=>{family=family===id?'':id;renderPicker()});
+ btn.setAttribute('aria-controls',isRound(id)?'roundChoices':'choices');
+ el(isRound(id)?'roundGroups':'groups').append(btn);return [id,btn]
+});
+function toggleTag(t,global){
+ const current=global?shared:selected;
+ const next=current.includes(t)?current.filter(a=>a!==t):[...current,t];
+ if(global)shared=next;
+ else if(!selected.includes(t)&&['发球','接发球','第三拍','相持'].includes(t))selected=next.filter(v=>v===t||!['发球','接发球','第三拍','相持'].includes(v));
+ else selected=next;
+ filter(chosen)
+}
+function renderPicker(){
+ for(const [key,b]of familiesBtns){mark(b,family===key);b.setAttribute('aria-expanded',family===key)}
+ const global=isRound(family),active=global?shared:selected;
+ const e=el(global?'roundChoices':'choices');
+ for(const panel of [el('roundChoices'),el('choices')]){panel.replaceChildren();panel.hidden=panel!==e||!family}
+ const serveOnly=family==='stroke'&&selected.includes('发球');
+ if(serveOnly){
+  const info=node('div','strokeScope');
+  info.append(node('span','','只看'+(names[who]||'')+'的发球'),button('查看全部技术',()=>{
+   selected=selected.filter(t=>!shotTerms.has(t));filter(chosen)
+  }));
+  e.append(info)
+ }
+ if(family)for(let [name,terms]of Object.entries(families[family])){
+  if(serveOnly&&name!=='发球')continue;
+  if(family==='stroke'&&name==='发球')terms=['发短球','发后场','偷后场'];
+  const row=node('div','pickrow'),sub=node('div','grouping');
+  row.append(node('small','',name),sub);
+  for(const t of terms){
+   const b=pill(t,()=>toggleTag(t,global),global),count=tagCount(t,global);
+   if(family==='stroke'&&!count&&!active.includes(t))continue;
+   if(family==='stroke'&&t==='偷后场'&&sub.childElementCount)b.textContent='其中偷后场';
+   mark(b,active.includes(t));
+   b.append(node('span','tagCount',String(count)));b.setAttribute('aria-label',t+'，'+count+' 个回合');
+   if(!count&&!active.includes(t))b.classList.add('noMatch');
+   sub.append(b)
+  }
+  if(sub.childElementCount)e.append(row)
+ }
+ if(family==='stroke'&&!e.querySelector('.pickrow'))e.append(node('small','','当前条件下没有确认的击球技术。'));
+ if(family==='effect')e.append(node('small','explainEffect','看这拍打出后，对手在什么高度接到。只连看相邻两拍，不代表回球好坏。'));
+ const on=el('chosenTags');on.replaceChildren();el('applied').hidden=!selected.length&&!shared.length;
+ for(const t of shared)on.append(button('整球 · '+t+' ×',()=>toggleTag(t,true),'pill selected'));
+ for(const t of selected)on.append(button((names[who]||'个人')+' · '+t+' ×',()=>toggleTag(t,false),'pill selected'))
+}
+function byTag(t,p=-1){
+ const fresh=mode!=='find';
+ if(fresh){selected=[];shared=[];who=-1}
+ if(p<0)shared=uniq([...shared,t]);
+ else{selected=who===p?uniq([...selected,t]):[t];who=p;person=p}
+ setMode('find');family='';
+ el('kind').value='A';
+ filter(chosen);scrollTo({top:0,behavior:'smooth'})
+}
+function addPills(x,items,fn,shared=false){
+ x.replaceChildren();
+ for(const t of uniq(items))x.append(pill(t,()=>fn(t),shared));x.hidden=items.length===0
+}
+function showRound(r){
+ const d=r.labels;
+ const link=el('serveReview'),info=r.serveReview||r.serveConflict;
+ link.hidden=!info;
+ if(info){
+  link.href='#'+info.id;
+  const why=r.serveConflict?'落点与发球方不符':r.touchReview?'核对触球推断':info.end?'结合末拍推断结束方式和得分方':'推断得分方';
+  link.textContent=why+' · 看 '+info.next+' '+info.server+'发球 →';
+ }else{link.removeAttribute('href');link.textContent=''}
+ const whole=el('whole');whole.replaceChildren();
+ const winners=data.winners;
+ const results={'未过网':'下网','出界':'出界','落地未接':'落地未接','结束待核':'待核','其他违例':'其他违例'};
+ const point=d.rally.find(t=>Object.hasOwn(winners,t));
+ const finish=d.rally.find(t=>Object.hasOwn(results,t));
+ for(const [label,value,term] of [['回合',r.num],['拍数',r.shot],['得分方',winners[point]||'待核',point],['结束方式',results[finish]||'待核',finish]]){
+  const cell=node('div'),dd=node('dd');
+  if(term){
+   const item=button(value,()=>byTag(term));item.title='筛选回合 · '+term;dd.append(item)
+  }else dd.textContent=value;
+  cell.append(node('dt','',label),dd);whole.append(cell)
+ }
+}
+function showAdvice(r,a){
+ const box=el('advice'),c=a.coach,fields=el('adviceFields');
+ fields.replaceChildren();
+ fields.hidden=true;
+ el('pointDetails').open=true;
+ el('pointToggle').hidden=true;
+ box.replaceChildren();
+ box.hidden=true;
+ if(!c||!['改进','保持','受限'].includes(c.mode)||!c.point||(!c.why&&a.byShot.length))return;
+ const n=c.eventIndex,events=r.labels.events;
+ if(!Number.isInteger(n)||n<1||n>events.length)return;
+ const hit=events[n-1],uncertain=events.slice(0,n).some(e=>e.q||e.role==='拍序待核');
+ const when=uncertain?'拍序待核':'第 '+n+' 拍';
+ const off=!hit.q&&hit.who!==codes[person];
+ const title={'改进':'改进意见','保持':'值得保留','受限':'观察限制'}[c.mode];
+ const heading=node('h3','adviceTitle');
+ heading.append(node('span','',title),node('small','',when+(off?' · 无球':'')));
+ box.append(heading,node('p','advicePoint',c.point));
+ for(const [key,label] of [['why',c.mode==='受限'?'可见情况':'为什么'],['play',off?'怎么站':'怎么打'],['action',c.mode==='改进'?'怎么改':'怎么做']]){
+  if(!c[key])continue;
+  const row=node('div','field');
+  row.append(node('span','',label),node('p','',c[key]));
+  fields.append(row)
+ }
+ box.hidden=false;
+ if(!c.why)return;
+ fields.hidden=false;
+ el('pointDetails').open=false;
+ el('pointToggle').hidden=false
+}
+function showNotes(r){
+ const a=r.people[person],name=names[person];
+ showAdvice(r,a);
+ people.forEach((b,p)=>{b.hidden=!isIn(r,p);mark(b,p===person)});
+ for(const p of r.teams.flat())el('people').append(people[p]);
+ el('fullBio').href=personLink(person);el('fullBio').textContent=name+'的总结 →';
+ for(const [id,items]of [['good',a.plus],['bad',a.minus]]){
+  const x=el(id);x.replaceChildren();x.parentElement.hidden=!items.length;
+  items.forEach((t,j)=>{
+   if(j)x.append('、');
+   const option=button(t,()=>byTag(t,person));
+   option.title=[data.tags[t]?.[1],refTag(t)].filter(Boolean).join(' · ');x.append(option)
+  })
+ }
+ const mine=el('mine');mine.replaceChildren();
+ for(const {order,kind,fields,cues={}} of a.byShot){
+  const block=node('section','shotNote');
+  const timing=order?'第 '+order+' 拍':kind==='general'?'补充观察':kind==='unclear'?'触球待核':'拍序待核';
+  const title=timing+(kind==='off'?' · 无球':'');
+  const heading=node('h3','shotLabel');
+  heading.append(node('span','shotOrder',title));
+  for(const [tone,caption,symbol] of [['good','做得好','✓'],['risk','待改进','!']]){
+   const cue=cues[tone];if(!cue)continue;
+   const flag=node('span','shotCue '+tone);
+   const icon=node('span','cueIcon',symbol);icon.setAttribute('aria-hidden','true');
+   flag.append(icon,node('span','cueCaption',caption+'，'),cue.label);
+   flag.title=caption+' · '+(cue.evidence||[cue.label]).join('、');
+   heading.append(flag)
+  }
+  block.append(heading);
+  const labels={prep:kind==='off'?'无球动作':'准备动作',quality:'回球质量',target:'推荐落点',choice:kind==='off'?'无球建议':kind==='unclear'?'改进建议':'技术选择'};
+  for(const [key,label] of Object.entries(labels)){
+   if(!fields[key])continue;
+   const row=node('div','field');row.dataset.key=key;
+   const copy=node('p'),text=fields[key];
+   const spans=Object.entries(cues).filter(([,c])=>c.field===key&&c.quote&&text.includes(c.quote))
+    .map(([tone,c])=>({tone,quote:c.quote,i:text.indexOf(c.quote)})).sort((a,b)=>a.i-b.i);
+   let pos=0;
+   for(const {tone,quote,i} of spans){
+    if(i<pos)continue;
+    copy.append(text.slice(pos,i),node('strong','cueText '+tone,quote));pos=i+quote.length
+   }
+   copy.append(text.slice(pos));row.append(node('span','',label),copy);block.append(row)
+  }
+  mine.append(block)
+ }
+}
+function directory(){
+ if(mode==='study')return;
+ if(mode==='find'){showMatches();return}
+ const r=chosen,part=list.filter(o=>o.n===r.n);
+ tabs.forEach((t,k)=>{
+  const c=C[k],cnt=list.filter(o=>o.n===c.n).length;
+  mark(t,c.n===r.n);t.disabled=!cnt;t.lastElementChild.textContent=(cnt===c.count?cnt:cnt+'/'+c.count)+' 球'
+ });
+ el('seg').textContent=r.gameLabel+' · 选择回合　'+part.length+' 球';
+ el('grid').replaceChildren();
+ for(const a of part){
+  const x=button(String(a.j).padStart(2,'0'),()=>{jump(a);if(innerWidth<926)el('main').scrollIntoView({block:'start'})});mark(x,r===a);
+  x.title=a.num+'  '+a.focus+' · '+a.shot;x.setAttribute('aria-label',x.title);el('grid').append(x)
+ }
+
+}
+let renderedMatches=null,activeMatch=null;
+function showMatches(){
+ const x=el('results');
+ el('currentMatch').textContent=chosen.gameLabel+' · 第 '+chosen.j+' 回合';
+ if(renderedMatches===list){
+  if(activeMatch)mark(activeMatch,false);
+  activeMatch=x.querySelector('[data-rally="'+chosen.id+'"]');
+  if(activeMatch)mark(activeMatch,true);
+  return
+ }
+ renderedMatches=list;activeMatch=null;x.replaceChildren();
+ el('filteredLabel').textContent='匹配 '+list.length+' 球';
+ for(const c of C){
+  const group=list.filter(r=>r.n===c.n);
+  if(!group.length)continue;
+  const line=node('div','gameMatches'),buttons=node('div','matchNumbers');
+  line.setAttribute('role','group');line.setAttribute('aria-label',c.label);
+  line.append(node('span','',c.label),buttons);
+  for(const r of group){
+   const b=button(String(r.j).padStart(2,'0'),()=>{
+    jump(r);
+    const frame=el('frame').getBoundingClientRect();
+    if(innerWidth<926||frame.bottom>innerHeight||frame.top<0)el('main').scrollIntoView({block:'start'})
+   });
+   b.dataset.rally=r.id;
+   b.title=r.num+'　'+r.focus;
+   b.setAttribute('aria-label','第 '+c.number+' 场第 '+r.j+' 回合，'+r.focus+'，'+r.shot);
+   mark(b,r===chosen);if(r===chosen)activeMatch=b;
+   buttons.append(b)
+  }
+  x.append(line)
+ }
+}
+function jump(r){
+ if(!r||!list.includes(r))return;
+ chosen=r;const i=list.indexOf(r);
+ el('no').textContent=r.num;el('title').textContent=r.focus;el('type').textContent=r.shot;
+ el('position').textContent='第 '+(i+1)+' / '+list.length+' 球';
+ el('prev').disabled=i===0;el('next').disabled=i===list.length-1;
+ bindGif(r);
+ document.title=r.num+' '+r.focus+' · 双打复盘';
+ if(who>=0)person=who;
+ else if(!isIn(r,person))person=r.teams[0][0];
+ if(who<0&&mode==='find'&&selected.length&&!personalMatch(r,person,selected,false)){
+  const p=r.people.findIndex((_,i)=>personalMatch(r,i,selected,false));
+  if(p>=0)person=p
+ }
+ if(mode==='study')displayCase(i);
+ directory();showRound(r);showNotes(r);startMedia()
+}
+function travel(d){jump(list[list.indexOf(chosen)+d])}
+el('prev').onclick=()=>travel(-1);el('next').onclick=()=>travel(1);
+function filter(target){
+ const kind=el('kind').value||'A';
+ const pass=r=>who<0||kind==='A'||(kind==='P'?'HE'.includes(r.people[who].state):r.people[who].state===kind);
+ list=scopeRows(scope).filter(r=>shared.every(t=>r.shared.includes(t))&&pass(r)&&personalMatch(r,who,selected,false));
+ tagCount=(t,global)=>list.filter(r=>global?r.shared.includes(t):personalMatch(r,who,[...selected,t],false)).length;
+ showScope(()=>{scope=scopeLabel='';filter(chosen)});
+ selectors.forEach((a,i)=>mark(a,who===i-1));el('kind').disabled=who<0;
+ el('empty').hidden=!!list.length;el('main').hidden=!list.length;
+ el('directory').hidden=!list.length||mode!=='games';el('filterResults').hidden=!list.length||mode!=='find';
+ if(mode==='find')renderPicker();
+ if(!list.length){resetGif();ticket++;ready=false;V.pause();tabs.forEach(t=>{t.disabled=true;mark(t,false);t.lastElementChild.textContent='0 球'});writeHash();return}
+ jump(list.includes(target)?target:list.includes(chosen)?chosen:list.find(r=>r.n===chosen.n)||list[0])
+}
+function reset(target){
+ scope=scopeLabel=family='';selected=[];shared=[];who=-1;person=0;
+ el('kind').value='A';filter(target)
+}
+el('showAll').onclick=()=>reset();
+el('kind').onchange=()=>filter(chosen);
+el('clearTags').onclick=()=>{shared=[];selected=[];filter(chosen)};
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||!list.length)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();travel(e.key==='ArrowLeft'?-1:1)}
+ if(e.code==='Space'&&!['BUTTON','SUMMARY','A'].includes(e.target.tagName)){e.preventDefault();playPause()}
+});
+function fromLink(){
+ const [key,qs]=location.hash.slice(1).split('?'),p=new URLSearchParams(qs);
+ if(key==='study'&&studyList.length){
+  setMode('study');slow=true;el('speed').value='0.5';
+  scope=scopeLabel=family='';selected=[];shared=[];who=-1;el('kind').value='A';
+  for(const id of ['scope','empty','directory','filterResults'])el(id).hidden=true;
+  el('main').hidden=false;list=studyList;
+  jump(list.find(r=>[r.id,r.num,r.num.replace('·','-')].includes(p.get('id')))||list[0]);
+  return
+ }
+ scope=p.get('s')||'';scopeLabel=p.get('from')||'';
+ setMode(key==='find'?'find':'games');slow=key.endsWith('-slow');
+ el('speed').value=slow?'0.5':'1';
+ who=p.get('p')?codes.indexOf(p.get('p')):-1;
+ person=Math.max(0,p.get('look')?codes.indexOf(p.get('look')):who);
+ const terms=(p.get('t')||'').split(',').filter(Boolean),globalTags=(p.get('g')||'').split(',').filter(Boolean);
+ selected=uniq(terms.filter(t=>personalTerms.has(t)));
+ shared=uniq([...globalTags,...terms.filter(t=>!personalTerms.has(t))].filter(t=>roundTerms.has(t)));
+
+ family='';
+ if(C.some(c=>String(c.n)===p.get('n'))){
+  const n=Number(p.get('n'));
+  scope='~'+scopeRows(scope).filter(r=>r.n===n).map(rowKey).join(',');
+  scopeLabel=[scopeLabel,C[n-1].label].filter(Boolean).join(' · ')
+ }
+ el('kind').value=p.get('k')||'A';
+ let id=p.get('id')||key.replace(/-slow$/,'');
+ try{id=decodeURIComponent(id)}catch(_){}
+ filter(rows.find(r=>r.id===id||r.num===id||r.num.replace('·','-')===id))
+}
+window.addEventListener('hashchange',fromLink);fromLink();
+
+}</script></body></html>
